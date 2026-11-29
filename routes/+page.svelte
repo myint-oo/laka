@@ -2,7 +2,7 @@
 	import { ICONS, Laka, names, svg } from 'laka';
 
 	/** '' = the page's own ink, so it reads in light and dark. */
-	const SWATCHES = ['', '#ff8fb1', '#7fd1ff', '#9be38f', '#ffb86b', '#b99cff'];
+	const SWATCHES = ['', '#ff8fb1', '#f4c95d', '#7bd389', '#ff9f6b', '#a98bff'];
 	let color = $state('');
 	let stroke = $state(2.6);
 	let playAll = $state(false);
