@@ -9,7 +9,7 @@
 		".": "./index.ts",
 		"./laka.css": "./laka.css"
 	},
-	"files": ["index.ts", "icons.ts", "offsets.ts", "svg.ts", "Laka.svelte", "laka.css", "mark.svg"],
+	"files": ["index.ts", "icons.ts", "categories.ts", "offsets.ts", "svg.ts", "Laka.svelte", "laka.css", "mark.svg"],
 	"peerDependencies": {
 		"svelte": "^5"
 	},

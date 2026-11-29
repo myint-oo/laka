@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ICONS, Laka, names, svg } from 'laka';
+	import { CATEGORIES, ICONS, Laka, names, svg } from 'laka';
 
 	/** '' = the page's own ink, so it reads in light and dark. */
 	const SWATCHES = ['', '#ff8fb1', '#f4c95d', '#7bd389', '#ff9f6b', '#a98bff'];
@@ -7,13 +7,21 @@
 	let stroke = $state(2.6);
 	let playAll = $state(false);
 	let q = $state('');
+	/** The group chip that's on; '' = all groups. */
+	let group = $state('');
 	let copied = $state('');
 	let page: HTMLElement;
 
 	const drawings = names.filter((n) => n !== 'laka');
-	const shown = $derived.by(() => {
+	/** Groups to show, each with the drawings that match. Search finds a drawing by its name, its label or its group. */
+	const sections = $derived.by(() => {
 		const t = q.trim().toLowerCase();
-		return t ? drawings.filter((n) => n.includes(t) || ICONS[n].label.toLowerCase().includes(t)) : drawings;
+		return CATEGORIES.filter((c) => !group || c.name === group)
+			.map((c) => ({
+				name: c.name,
+				drawings: !t || c.name.toLowerCase().includes(t) ? c.drawings : c.drawings.filter((n) => n.includes(t) || ICONS[n].label.toLowerCase().includes(t))
+			}))
+			.filter((c) => c.drawings.length);
 	});
 
 	/** The drawing with today's colour and stroke written in, so it looks right pasted anywhere. Still, no motion. */
@@ -64,23 +72,33 @@
 			<span class="num">{stroke.toFixed(1)}</span>
 		</label>
 		<label class="all"><input type="checkbox" bind:checked={playAll} /> Play all</label>
-		<input class="search" type="search" placeholder="Search {drawings.length} drawings" bind:value={q} />
+		<input class="search" type="search" placeholder="Search {drawings.length} drawings or a group" bind:value={q} />
 	</section>
 
-	{#if shown.length}
-		<ul class="grid">
-			{#each shown as n (n)}
-				<li>
-					<button class="cell play" onclick={() => copy(n)} title="Copy {ICONS[n].label} as SVG">
-						<Laka name={n} size={44} go={playAll} />
-						<span class="name">{copied === n ? 'Copied' : ICONS[n].label}</span>
-					</button>
-				</li>
-			{/each}
-		</ul>
+	<nav class="groups" aria-label="Groups">
+		<button class="chip" class:on={!group} onclick={() => (group = '')}>All</button>
+		{#each CATEGORIES as c (c.name)}
+			<button class="chip" class:on={group === c.name} onclick={() => (group = group === c.name ? '' : c.name)}>{c.name}</button>
+		{/each}
+	</nav>
+
+	{#each sections as sec (sec.name)}
+		<section class="sec" aria-labelledby="g-{sec.name}">
+			<h2 id="g-{sec.name}">{sec.name} <span class="count">{sec.drawings.length}</span></h2>
+			<ul class="grid">
+				{#each sec.drawings as n (n)}
+					<li>
+						<button class="cell play" onclick={() => copy(n)} title="Copy {ICONS[n].label} as SVG">
+							<Laka name={n} size={44} go={playAll} />
+							<span class="name">{copied === n ? 'Copied' : ICONS[n].label}</span>
+						</button>
+					</li>
+				{/each}
+			</ul>
+		</section>
 	{:else}
-		<p class="none">Nothing called “{q}” yet.</p>
-	{/if}
+		<p class="none">Nothing called “{q}”{group ? ` in ${group}` : ''} yet.</p>
+	{/each}
 </main>
 
 <style>
@@ -184,6 +202,52 @@
 		color: var(--ink);
 		font: inherit;
 	}
+	.groups {
+		display: flex;
+		gap: 8px;
+		overflow-x: auto;
+		margin: 0 -16px 8px;
+		padding: 0 16px 4px;
+		scrollbar-width: none;
+	}
+	.groups::-webkit-scrollbar {
+		display: none;
+	}
+	.chip {
+		flex: none;
+		height: 34px;
+		padding: 0 14px;
+		border-radius: 17px;
+		border: 1px solid var(--line);
+		background: var(--card);
+		color: var(--muted);
+		font: inherit;
+		font-size: 0.88rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.chip.on {
+		background: var(--ink);
+		border-color: var(--ink);
+		color: var(--sky);
+	}
+	.sec {
+		margin-top: 28px;
+	}
+	h2 {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		margin: 0 0 12px;
+		font-size: 1.15rem;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+	}
+	.count {
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: var(--muted);
+	}
 	.grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
@@ -219,6 +283,7 @@
 		max-width: 100%;
 	}
 	.none {
+		margin-top: 40px;
 		text-align: center;
 		color: var(--muted);
 	}
