@@ -492,6 +492,140 @@ svg[data-laka='receipt'] .paper { clip-path: inset(0 0 0 0); }
 @P svg[data-laka='flow'] .up { animation: laka-upk 0.9s ease-in-out infinite; }
 @P svg[data-laka='flow'] .dn { animation: laka-dnk 0.9s ease-in-out infinite; }
 
+/* ================= accounting, office and practice ================= */
+/* Shared: a line being written (the path needs pathLength="1"), a tick being drawn, soft fades. */
+@keyframes laka-ink { 0% { stroke-dashoffset: 1; } 55%, 100% { stroke-dashoffset: 0; } }
+@keyframes laka-fade { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes laka-key { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.6); opacity: 0.45; } }
+@keyframes laka-swing-top { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+
+/* invoice, document, clipboard, ledger: the lines are written one after another */
+@P svg:is([data-laka='invoice'], [data-laka='document'], [data-laka='clipboard'], [data-laka='ledger']) :is(.l1, .l2, .l3) { stroke-dasharray: 1; animation: laka-ink 1.8s ease-out infinite; }
+@P svg:is([data-laka='invoice'], [data-laka='document'], [data-laka='clipboard'], [data-laka='ledger']) .l2 { animation-delay: 0.3s; }
+@P svg:is([data-laka='invoice'], [data-laka='document'], [data-laka='clipboard'], [data-laka='ledger']) .l3 { animation-delay: 0.6s; }
+@P svg[data-laka='invoice'] .tot { animation: laka-fade 1.8s ease-in-out 0.6s infinite; }
+
+/* report: the bars grow */
+@P svg[data-laka='report'] :is(.b1, .b2, .b3) { transform-origin: 50% 100%; animation: laka-grow 1.3s ease-out infinite; }
+@P svg[data-laka='report'] .b2 { animation-delay: 0.12s; }
+@P svg[data-laka='report'] .b3 { animation-delay: 0.24s; }
+
+/* calculator: keys are pressed in turn */
+@P svg[data-laka='calculator'] :is(.p1, .p2, .p3) { animation: laka-key 1.2s ease-in-out infinite; }
+@P svg[data-laka='calculator'] .p2 { animation-delay: 0.4s; }
+@P svg[data-laka='calculator'] .p3 { animation-delay: 0.8s; }
+
+/* percent: the two rings trade bounces, the bar rocks */
+@keyframes laka-percent-rock { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@P svg[data-laka='percent'] .bar { animation: laka-percent-rock 1.4s ease-in-out infinite; }
+@P svg[data-laka='percent'] .c1 { animation: laka-bob 0.7s ease-in-out infinite; }
+@P svg[data-laka='percent'] .c2 { animation: laka-bob 0.7s ease-in-out 0.35s infinite; }
+
+/* card: tips forward to be tapped */
+@keyframes laka-card-tap { 0%, 100% { transform: rotate(0) translateY(0); } 40% { transform: rotate(-7deg) translateY(-2px); } 60% { transform: rotate(-7deg) translateY(1px); } }
+@P svg[data-laka='card'] .cd { animation: laka-card-tap 1.5s ease-in-out infinite; }
+
+/* cheque, sign: the signature is written; the pen follows */
+@P svg:is([data-laka='cheque'], [data-laka='sign']) .sig { stroke-dasharray: 1; animation: laka-ink 1.8s ease-in-out infinite; }
+@P svg[data-laka='sign'] .pen { transform-origin: 0% 100%; animation: laka-write 0.9s ease-in-out infinite; }
+
+/* stamp: comes down, leaves its mark */
+@keyframes laka-stamp { 0%, 100% { transform: translateY(-3px) rotate(-4deg); } 45%, 60% { transform: translateY(6px) rotate(0); } }
+@keyframes laka-stamp-mark { 0%, 40% { opacity: 0.15; } 55%, 100% { opacity: 1; } }
+@P svg[data-laka='stamp'] .st { animation: laka-stamp 1.3s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+@P svg[data-laka='stamp'] .mk { animation: laka-stamp-mark 1.3s linear infinite; }
+
+/* gauge: the needle sweeps up */
+@keyframes laka-needle { 0%, 100% { transform: rotate(-85deg); } 55%, 75% { transform: rotate(8deg); } }
+@P svg[data-laka='gauge'] .nd { transform-origin: 0% 100%; animation: laka-needle 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+/* folder: a sheet peeks out as the front dips */
+@keyframes laka-peek { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-4px); } }
+@keyframes laka-folder-dip { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.88); } }
+@P svg[data-laka='folder'] .pp { animation: laka-peek 1.6s ease-in-out infinite; }
+@P svg[data-laka='folder'] .fl { transform-origin: 50% 100%; animation: laka-folder-dip 1.6s ease-in-out infinite; }
+
+/* paperclip, badge: hang and swing */
+@P svg[data-laka='paperclip'] .clip { transform-origin: 80% 10%; animation: laka-swing-top 1.6s ease-in-out infinite; }
+@P svg[data-laka='badge'] .bd { transform-origin: 50% 0%; animation: laka-swing-top 1.4s ease-in-out infinite; }
+
+/* printer: the page feeds out */
+@keyframes laka-feed { 0% { transform: translateY(-9px); } 60%, 100% { transform: translateY(0); } }
+@P svg[data-laka='printer'] .pp { animation: laka-feed 1.5s ease-out infinite; }
+
+/* mail: the envelope hops, the new-mail dot pops */
+@keyframes laka-pop-dot { 0%, 100% { transform: scale(0.5); } 50% { transform: scale(1.15); } }
+@P svg[data-laka='mail'] .env { animation: laka-bob 1.1s ease-in-out infinite; }
+@P svg[data-laka='mail'] .nt { animation: laka-pop-dot 1.1s ease-in-out infinite; }
+
+/* upload: the arrow lifts off */
+@keyframes laka-lift { 0% { transform: translateY(5px); opacity: 0; } 35% { opacity: 1; } 100% { transform: translateY(-5px); opacity: 0; } }
+@P svg[data-laka='upload'] .up { animation: laka-lift 1.3s ease-out infinite; }
+
+/* search: the glass looks around */
+@keyframes laka-look { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-2.5px, 1.5px); } 50% { transform: translate(1px, -2.5px); } 75% { transform: translate(2.5px, 1px); } }
+@P svg[data-laka='search'] .mag { animation: laka-look 1.8s ease-in-out infinite; }
+@P svg[data-laka='search'] .gl { animation: laka-fade 1.8s ease-in-out infinite; }
+
+/* gear: turns */
+@P svg[data-laka='gear'] .cog { animation: laka-spin 4s linear infinite; }
+
+/* lock: the shackle clicks shut */
+@keyframes laka-shackle { 0%, 100% { transform: translateY(-4px); } 45%, 70% { transform: translateY(0); } }
+@P svg[data-laka='lock'] .sh { animation: laka-shackle 1.4s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+
+/* key: turns in the lock */
+@keyframes laka-key-turn { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-24deg); } }
+@P svg[data-laka='key'] .ky { transform-origin: 24% 50%; animation: laka-key-turn 1.3s ease-in-out infinite; }
+
+/* shield, appointment: the tick is drawn */
+@P svg:is([data-laka='shield'], [data-laka='appointment']) .ck { stroke-dasharray: 1; animation: laka-ink 1.5s ease-out infinite; }
+@P svg[data-laka='shield'] .sd { animation: laka-pulse 1.5s ease-in-out infinite; }
+@P svg[data-laka='appointment'] .cal { animation: laka-bob 1.5s ease-in-out infinite; }
+
+/* person: a small nod */
+@P svg[data-laka='person'] .hd { animation: laka-bob 0.9s ease-in-out infinite; }
+
+/* clock, stopwatch: the hands go round */
+@P svg[data-laka='clock'] .mm { transform-origin: 50% 100%; animation: laka-spin 2.4s linear infinite; }
+@P svg[data-laka='clock'] .hh { transform-origin: 0% 50%; animation: laka-spin 14.4s linear infinite; }
+@keyframes laka-btn { 0%, 20%, 100% { transform: translateY(0); } 10% { transform: translateY(2px); } }
+@P svg[data-laka='stopwatch'] .hand { transform-origin: 50% 100%; animation: laka-spin 2s steps(12) infinite; }
+@P svg[data-laka='stopwatch'] .btn { animation: laka-btn 2s ease-in-out infinite; }
+
+/* bell: rings */
+@keyframes laka-ring { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(13deg); } 35% { transform: rotate(-11deg); } 55% { transform: rotate(8deg); } 75% { transform: rotate(-5deg); } }
+@P svg[data-laka='bell'] .bl { transform-origin: 50% 0%; animation: laka-ring 1.2s ease-in-out infinite; }
+@P svg[data-laka='bell'] .wv { animation: laka-fade 0.6s ease-in-out infinite; }
+
+/* checklist: ticked off one by one */
+@P svg[data-laka='checklist'] :is(.t1, .t2, .t3) { stroke-dasharray: 1; animation: laka-ink 2.1s ease-out infinite; }
+@P svg[data-laka='checklist'] .t2 { animation-delay: 0.35s; }
+@P svg[data-laka='checklist'] .t3 { animation-delay: 0.7s; }
+
+/* kanban: a card moves to the next column */
+@keyframes laka-move-card { 0%, 15% { transform: translate(0, 0); } 55%, 85% { transform: translate(13.7px, 0); } 100% { transform: translate(0, 0); } }
+@P svg[data-laka='kanban'] .mv { animation: laka-move-card 2s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+
+/* chat: someone is typing */
+@keyframes laka-typing { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-3px); } }
+@P svg[data-laka='chat'] :is(.d1, .d2, .d3) { animation: laka-typing 1.1s ease-in-out infinite; }
+@P svg[data-laka='chat'] .d2 { animation-delay: 0.15s; }
+@P svg[data-laka='chat'] .d3 { animation-delay: 0.3s; }
+
+/* call: the handset rings, the waves go out */
+@P svg[data-laka='call'] .hs { animation: laka-shake 0.35s ease-in-out infinite; }
+@P svg[data-laka='call'] .w1 { animation: laka-fade 1s ease-in-out infinite; }
+@P svg[data-laka='call'] .w2 { animation: laka-fade 1s ease-in-out 0.25s infinite; }
+
+/* video: recording */
+@P svg[data-laka='video'] .rec { animation: laka-blink 1s steps(1) infinite; }
+
+/* truck: drives, wheels turning, road rushing past */
+@P svg[data-laka='truck'] .van { animation: laka-bob 0.5s ease-in-out infinite; }
+@P svg[data-laka='truck'] .w { animation: laka-spin 0.7s linear infinite; }
+@P svg[data-laka='truck'] .road { stroke-dasharray: 8 6; animation: laka-road 0.5s linear infinite; }
+
 @media (prefers-reduced-motion: reduce) {
 	.laka svg, .laka svg * { animation: none !important; }
 }

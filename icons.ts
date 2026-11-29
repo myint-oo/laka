@@ -503,5 +503,143 @@ ${wheel(17, 42, 2.4)}${wheel(31, 42, 2.4)}`
 	flow: {
 		label: 'In vs out',
 		svg: `<g class="up"><path d="M16 40V10M8 18l8-8 8 8"/></g><g class="dn"><path d="M32 8v30M24 30l8 8 8-8"/></g>`
+	},
+
+	// ---------- accounting, office and practice ----------
+	invoice: {
+		label: 'Invoice',
+		svg: `<path class="f" d="M12 6h24a2 2 0 0 1 2 2v32a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle class="k" cx="16.5" cy="13.5" r="2"/><path d="M22.5 13.5h9"/><path class="l1" pathLength="1" d="M15 21.5h18"/><path class="l2" pathLength="1" d="M15 27h18"/><path class="tot" d="M25 35h8"/>`
+	},
+	report: {
+		label: 'Report',
+		svg: `<path class="f" d="M12 6h24a2 2 0 0 1 2 2v32a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M15 12.5h9"/><path class="b1" d="M17 35v-6"/><path class="b2" d="M24 35V22"/><path class="b3" d="M31 35V18"/>`
+	},
+	ledger: {
+		label: 'Ledger',
+		svg: `<path class="f" d="M24 12c-4-3-9-3.5-15-3v28c6-.5 11 0 15 3 4-3 9-3.5 15-3V9c-6-.5-11 0-15 3z"/><path d="M24 12v28"/><path d="M13.5 17h6M13.5 23h6M13.5 29h6"/><path class="l1" pathLength="1" d="M28.5 17h6"/><path class="l2" pathLength="1" d="M28.5 23h6"/><path class="l3" pathLength="1" d="M28.5 29h6"/>`
+	},
+	calculator: {
+		label: 'Calculator',
+		svg: `<rect class="f" x="11" y="5" width="26" height="38" rx="4"/><rect x="16" y="10" width="16" height="8" rx="1.5"/><circle class="k p1" cx="18" cy="25" r="1.7"/><circle class="k p2" cx="24" cy="25" r="1.7"/><circle class="k p3" cx="30" cy="25" r="1.7"/><circle class="k p2" cx="18" cy="31" r="1.7"/><circle class="k p3" cx="24" cy="31" r="1.7"/><circle class="k p1" cx="30" cy="31" r="1.7"/><circle class="k p3" cx="18" cy="37" r="1.7"/><circle class="k p1" cx="24" cy="37" r="1.7"/><circle class="k p2" cx="30" cy="37" r="1.7"/>`
+	},
+	percent: {
+		label: 'Tax',
+		svg: `<path class="bar" d="M13 35L35 13"/><circle class="f c1" cx="14.5" cy="14.5" r="5"/><circle class="f c2" cx="33.5" cy="33.5" r="5"/>`
+	},
+	card: {
+		label: 'Card',
+		svg: `<g class="cd"><rect class="f" x="5" y="11" width="38" height="26" rx="4"/><path d="M5 19.5h38"/><rect class="k" x="10" y="25.5" width="7" height="5.5" rx="1.4"/><path d="M29 30.5h8"/></g>`
+	},
+	cheque: {
+		label: 'Cheque',
+		svg: `<rect class="f" x="4" y="12" width="40" height="24" rx="3"/><path d="M9 19.5h12"/><rect x="30" y="17" width="9.5" height="6" rx="1.2"/><path class="sig" pathLength="1" d="M9 30.5c1.6-3.6 2.8-3.6 3.6-.4s1.9 3.2 3.5-.4 2.8-3.2 3.5 0 1.8 2.8 3.4.2"/>`
+	},
+	stamp: {
+		label: 'Approved',
+		svg: `<g class="st"><path class="f" d="M24 6a5.2 5.2 0 0 1 5.2 5.2c0 3.3-2.2 5.3-2.2 9.8h-6c0-4.5-2.2-6.5-2.2-9.800A5.2 5.2 0 0 1 24 6z"/><path class="f" d="M13 21h22a2 2 0 0 1 2 2v6H11v-6a2 2 0 0 1 2-2z"/></g><path class="mk" d="M12 39h24"/>`
+	},
+	gauge: {
+		label: 'Dashboard',
+		svg: `<path class="f" d="M6.5 35a17.5 17.5 0 0 1 35 0z"/><path d="M24 22.500v-2.500M12.7 26.500l-1.8-1.500M35.3 26.500l1.8-1.5"/><path class="nd" d="M24 35l7.5-9"/><circle class="k" cx="24" cy="35" r="2.3"/>`
+	},
+	document: {
+		label: 'Document',
+		svg: `<path class="f" d="M13 6h15l9 9v25a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M28 6v9h9"/><path class="l1" pathLength="1" d="M16 23.500h16"/><path class="l2" pathLength="1" d="M16 29.500h16"/><path class="l3" pathLength="1" d="M16 35.500h9"/>`
+	},
+	folder: {
+		label: 'Folder',
+		svg: `<path class="f" d="M6 13a3 3 0 0 1 3-3h9l4 5h17a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><g class="pp"><path class="f" d="M13 18h22v9H13z"/></g><path class="f fl" d="M6 24h36v13a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/>`
+	},
+	clipboard: {
+		label: 'Notes',
+		svg: `<rect class="f" x="10" y="9" width="28" height="34" rx="3.5"/><rect class="k" x="17.5" y="5.5" width="13" height="7" rx="2"/><path class="l1" pathLength="1" d="M16 21.500h16"/><path class="l2" pathLength="1" d="M16 27.500h16"/><path class="l3" pathLength="1" d="M16 33.500h9"/>`
+	},
+	sign: {
+		label: 'Signature',
+		svg: `<path d="M7 40h34"/><path class="sig" pathLength="1" d="M8 33c2.5-7 4.5-7 5.5-1.500s3 4 5-1.5 4-4 5 .5 2.5 2 4-.5"/><g class="pen"><path class="f" d="M36.5 6l5.5 5.5-11 11-6.5 1 1-6.500z"/></g>`
+	},
+	paperclip: {
+		label: 'Attachment',
+		svg: `<g class="clip"><path d="M33 17L19.5 30.500a4.3 4.3 0 0 0 6 6l15-15a8 8 0 0 0-11.3-11.300L13 26.500a11.5 11.5 0 0 0 16.3 16.300L41 31"/></g>`
+	},
+	printer: {
+		label: 'Print',
+		svg: `<path d="M14 18V7h20v11"/><rect class="f" x="6" y="18" width="36" height="17" rx="3.5"/><circle class="k" cx="35.5" cy="24" r="1.5"/><g class="pp"><path class="f" d="M14 29h20v13H14z"/><path d="M18.5 35.500h11"/></g>`
+	},
+	mail: {
+		label: 'Mail',
+		svg: `<g class="env"><rect class="f" x="5" y="11" width="38" height="26" rx="3.5"/><path d="M6.5 13.500L24 26l17.5-12.5"/></g><circle class="k nt" cx="40" cy="11" r="3.6"/>`
+	},
+	upload: {
+		label: 'Upload',
+		svg: `<path d="M7 30v8a3 3 0 0 0 3 3h28a3 3 0 0 0 3-3v-8"/><g class="up"><path d="M24 31V8M15 17l9-9 9 9"/></g>`
+	},
+	search: {
+		label: 'Search',
+		svg: `<g class="mag"><circle class="f" cx="21" cy="21" r="13"/><path class="gl" d="M14.5 20a6.5 6.5 0 0 1 6-6"/><path d="M31 31l11 11"/></g>`
+	},
+	gear: {
+		label: 'Settings',
+		svg: `<g class="cog"><path class="f" d="M36.5 20.5L41.0 21.1L41.0 26.9L36.5 27.5L35.3 30.4L38.0 33.9L33.9 38.0L30.4 35.3L27.5 36.5L26.9 41.0L21.1 41.0L20.5 36.5L17.6 35.3L14.1 38.0L10.0 33.9L12.7 30.4L11.5 27.5L7.0 26.9L7.0 21.1L11.5 20.5L12.7 17.6L10.0 14.1L14.1 10.0L17.6 12.7L20.5 11.5L21.1 7.0L26.9 7.0L27.5 11.5L30.4 12.7L33.9 10.0L38.0 14.1L35.3 17.6z"/><circle cx="24" cy="24" r="5.5"/></g>`
+	},
+	lock: {
+		label: 'Lock',
+		svg: `<path class="sh" d="M15 21v-6a9 9 0 0 1 18 0v6"/><rect class="f" x="9" y="21" width="30" height="22" rx="4"/><circle class="k" cx="24" cy="30" r="2.4"/><path d="M24 32v4.5"/>`
+	},
+	key: {
+		label: 'Key',
+		svg: `<g class="ky"><circle class="f" cx="14.5" cy="24" r="8.5"/><path d="M23 24h20M36 24v6.500M42.5 24v5"/></g>`
+	},
+	shield: {
+		label: 'Secure',
+		svg: `<g class="sd"><path class="f" d="M24 5l15 5.500v11c0 10-6.5 17-15 21-8.5-4-15-11-15-21v-11z"/></g><path class="ck" pathLength="1" d="M17 24l5 5 9.5-10.5"/>`
+	},
+	person: {
+		label: 'Client',
+		svg: `<g class="hd"><circle class="f" cx="24" cy="15" r="7.5"/></g><path class="f" d="M8.5 42c0-9 6.5-14.5 15.5-14.500S39.5 33 39.5 42z"/>`
+	},
+	badge: {
+		label: 'ID badge',
+		svg: `<path d="M16.5 5l7.5 8 7.5-8"/><g class="bd"><rect class="f" x="11" y="13" width="26" height="30" rx="3.5"/><circle cx="24" cy="24.5" r="4.5"/><path d="M17.5 36h13"/></g>`
+	},
+	appointment: {
+		label: 'Appointment',
+		svg: `<g class="cal"><rect class="f" x="7" y="10" width="34" height="32" rx="4.5"/><path d="M7 19h34M16 6v7M32 6v7"/></g><path class="ck" pathLength="1" d="M17 30.500l5 5 9.5-10.5"/>`
+	},
+	clock: {
+		label: 'Clock',
+		svg: `<circle class="f" cx="24" cy="24" r="17.5"/><path class="hh" d="M24 24h7"/><path class="mm" d="M24 24V12"/><circle class="k" cx="24" cy="24" r="1.8"/>`
+	},
+	stopwatch: {
+		label: 'Timer',
+		svg: `<g class="btn"><path d="M24 12.500V7M19.5 6.500h9"/></g><path d="M35.5 15.500l2.5-2.5"/><circle class="f" cx="24" cy="27.5" r="15"/><path class="hand" d="M24 27.500v-9"/><circle class="k" cx="24" cy="27.5" r="1.8"/>`
+	},
+	bell: {
+		label: 'Reminder',
+		svg: `<g class="bl"><path class="f" d="M24 7a11 11 0 0 1 11 11c0 7 2.5 10 4.5 12.500h-31C10.5 28 13 25 13 18A11 11 0 0 1 24 7z"/><path d="M20 35.500a4 4 0 0 0 8 0"/></g><path class="wv" d="M40 8.500c1.8 2 2.8 4.3 3 7M8 8.500c-1.8 2-2.8 4.3-3 7"/>`
+	},
+	checklist: {
+		label: 'Tasks',
+		svg: `<path class="t1" pathLength="1" d="M6 11l3.5 3.5L15.5 7.5"/><path d="M22 11h20"/><path class="t2" pathLength="1" d="M6 24l3.5 3.5 6-7"/><path d="M22 24h20"/><path class="t3" pathLength="1" d="M6 37l3.5 3.5 6-7"/><path d="M22 37h12"/>`
+	},
+	kanban: {
+		label: 'Workflow',
+		svg: `<rect x="5" y="8" width="10.5" height="32" rx="2.5"/><rect x="18.8" y="8" width="10.5" height="32" rx="2.5"/><rect x="32.5" y="8" width="10.5" height="32" rx="2.5"/><rect class="k mv" x="7.8" y="11.5" width="5" height="6" rx="1.2"/><rect class="k" x="21.5" y="20.5" width="5" height="6" rx="1.2"/><rect class="k" x="35.3" y="11.5" width="5" height="6" rx="1.2"/><rect class="k" x="35.3" y="20.5" width="5" height="6" rx="1.2"/>`
+	},
+	chat: {
+		label: 'Messages',
+		svg: `<g class="bb"><path class="f" d="M10 8h28a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H22.500l-8.5 7.500V32H10a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/></g><circle class="k d1" cx="17" cy="20" r="1.9"/><circle class="k d2" cx="24" cy="20" r="1.9"/><circle class="k d3" cx="31" cy="20" r="1.9"/>`
+	},
+	call: {
+		label: 'Call',
+		svg: `<g class="hs"><path class="f" d="M11 8h5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1.500c1 7 6 13 15.5 15.500V32a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3C20 39 9 28 9 13v-3a2 2 0 0 1 2-2z"/></g><path class="w1" d="M27 15a6 6 0 0 1 6 6"/><path class="w2" d="M27 8.500A12.5 12.5 0 0 1 39.5 21"/>`
+	},
+	video: {
+		label: 'Meeting',
+		svg: `<rect class="f" x="5" y="13" width="26" height="22" rx="4"/><path class="f" d="M31 21l11-6v18l-11-6z"/><circle class="k rec" cx="11.5" cy="19.5" r="2.2"/>`
+	},
+	truck: {
+		label: 'Delivery van',
+		svg: `<g class="van"><rect class="f" x="4" y="12" width="23" height="21" rx="2.5"/><path class="f" d="M27 18h8l7 8v7H27z"/></g>${wheel(13, 35)}${wheel(34, 35)}<path class="road" d="M3 43h42"/>`
 	}
 };
