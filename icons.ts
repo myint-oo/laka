@@ -25,20 +25,17 @@ export const ICONS: Record<string, Drawing> = {
 	},
 	apple: {
 		label: 'Fruit',
-		svg: `<g class="f3"><circle class="f" cx="14.5" cy="40" r="3"/><circle class="f" cx="11.3" cy="34.6" r="3"/><circle class="f" cx="17.7" cy="34.6" r="3"/><circle class="f" cx="8.1" cy="29.2" r="3"/><circle class="f" cx="14.5" cy="29.2" r="3"/><circle class="f" cx="20.9" cy="29.2" r="3"/>
-<path d="M14.5 26.2v-2.6"/></g>
-<g class="f1"><path class="f" d="M5 11c3 9 15 11 21 1-4 4-15 4-19-3z"/><path d="M6.2 9.6L4.6 7.6"/></g>
-<g class="f2"><path d="M35 19.5c0-2.4.6-4 1.9-5.4"/><path class="f" d="M36.8 15.8c1.4-2.6 4.3-3.5 6.5-3-.8 2.5-3.4 3.9-6.5 3z"/>
-<path class="f" d="M35 19.5c-2-1.6-5.4-1.8-7.4.3-2.7 2.9-2.2 8 .4 11.9 1.7 2.5 3.6 4.4 5.3 4 .7-.2 1-.6 1.7-.6s1 .4 1.7.6c1.7.4 3.6-1.5 5.3-4 2.6-3.9 3.1-9 .4-11.9-2-2.1-5.4-1.9-7.4-.3z"/></g>
-<circle class="f4 k" cx="27" cy="7.5" r="1.3"/><circle class="f5 k" cx="44" cy="41" r="1.3"/>`
+		svg: `<g class="f1"><path d="M9.4 29.8c1-5.2 3.6-9.4 8.1-12.8M20 32.4c.4-5.4-.4-10.6-2.5-15.4"/><circle class="f" cx="8.6" cy="34" r="4.2"/><circle class="f" cx="20.2" cy="36.6" r="4.2"/><path class="f" d="M17.5 17c1.6-3.2 4.8-4.3 7.6-3.3-1.2 3.2-4.4 4.5-7.6 3.3z"/></g>
+<g class="f2"><g transform="translate(2.5 0)"><path d="M35 19.5c0-2.4.6-4 1.9-5.4"/><path class="f" d="M36.8 15.8c1.4-2.6 4.3-3.5 6.5-3-.8 2.5-3.4 3.9-6.5 3z"/>
+<path class="f" d="M35 19.5c-2-1.6-5.4-1.8-7.4.3-2.7 2.9-2.2 8 .4 11.9 1.7 2.5 3.6 4.4 5.3 4 .7-.2 1-.6 1.7-.6s1 .4 1.7.6c1.7.4 3.6-1.5 5.3-4 2.6-3.9 3.1-9 .4-11.9-2-2.1-5.4-1.9-7.4-.3z"/></g></g>
+<circle class="f4 k" cx="8" cy="12" r="1.3"/><circle class="f5 k" cx="44" cy="41" r="1.3"/>`
 	},
 	carrot: {
 		label: 'Vegetables',
-		svg: `<g class="f1"><path class="f" d="M10.5 22h5l1 8.5h-7z"/><path class="f" d="M6 21.5a4.2 4.2 0 0 1 1.3-7.9 5.4 5.4 0 0 1 10.2-1.4 4.4 4.4 0 0 1 2.9 8.3 4 4 0 0 1-1.5 1z"/><path d="M13 22v-3.5"/></g>
-<g class="f3"><circle class="f" cx="38" cy="38.5" r="6"/><path d="M35 33.2l3 1.3 3-1.3M38 34.5v-2.8"/></g>
-<g class="f2"><path d="M36 20.5c.4-3.4 2.4-5.8 5.4-6.8M35.6 21c-1.9-2.6-2.4-5.6-1.2-8.3"/>
-<path class="f" d="M36.5 22c-1.5-2.4-4.6-2.8-6.6-1L21 35.8c-.8 1.5.5 2.6 1.9 1.8L35.6 28.3c2-1.5 2.7-3.8.9-6.3z"/><path d="M27.5 28l2 1.6M24.4 32.6l1.8 1.4"/></g>
-<circle class="f4 k" cx="26" cy="9" r="1.3"/><circle class="f5 k" cx="6.5" cy="40" r="1.3"/>`
+		svg: `<g class="f1"><g transform="translate(0 7)"><path class="f" d="M10.5 22h5l1 8.5h-7z"/><path class="f" d="M6 21.5a4.2 4.2 0 0 1 1.3-7.9 5.4 5.4 0 0 1 10.2-1.4 4.4 4.4 0 0 1 2.9 8.3 4 4 0 0 1-1.5 1z"/><path d="M13 22v-3.5"/></g></g>
+<g class="f2"><g transform="translate(3 1)"><path d="M36 20.5c.4-3.4 2.4-5.8 5.4-6.8M35.6 21c-1.9-2.6-2.4-5.6-1.2-8.3"/>
+<path class="f" d="M36.5 22c-1.5-2.4-4.6-2.8-6.6-1L21 35.8c-.8 1.5.5 2.6 1.9 1.8L35.6 28.3c2-1.5 2.7-3.8.9-6.3z"/><path d="M27.5 28l2 1.6M24.4 32.6l1.8 1.4"/></g></g>
+<circle class="f4 k" cx="24" cy="10" r="1.3"/><circle class="f5 k" cx="42" cy="41" r="1.3"/>`
 	},
 	drumstick: {
 		label: 'Meat',
@@ -49,11 +46,10 @@ export const ICONS: Record<string, Drawing> = {
 		label: 'Cooking ingredients',
 		svg: `<g class="pan"><path class="f" d="M14.5 32.8L5.5 27.8a2 2 0 0 0-2 3.4l9 5"/>
 <path class="f" d="M13 33l32 3-2.8 6.6c-.6 1.4-1.6 2-3.2 1.9l-20-1.5c-1.5-.1-2.4-.8-3-2z"/></g>
-<g class="f1"><circle class="f" cx="19.5" cy="22" r="4.8"/><circle cx="19.5" cy="22" r="2"/></g>
-<g class="f2"><circle class="f" cx="31.5" cy="25.5" r="4.4"/><path d="M29.2 21.6l2.3.9 2.3-.9"/></g>
-<g class="f3"><path class="f" d="M24.5 11.6l9-1.6.6 3.4-9 1.6z"/></g>
-<g class="f4"><path d="M38.6 18.8v3.2a1.7 1.7 0 0 0 3.4 0v-3.2"/><path class="f" d="M35 19a5.3 4.8 0 0 1 10.6 0z"/></g>
-<g class="f5"><path class="f" d="M7.5 23c0-3 2-5 5-5.5.3 3-2 5.2-5 5.5z"/><circle class="k" cx="12" cy="10" r="1.3"/><circle class="k" cx="44" cy="29" r="1.3"/></g>`
+<g class="f1"><g transform="translate(-2 -3)"><circle class="f" cx="19.5" cy="22" r="4.8"/><circle cx="19.5" cy="22" r="2"/></g></g>
+<g class="f2"><g transform="translate(-1 -1)"><circle class="f" cx="31.5" cy="25.5" r="4.4"/><path d="M29.2 21.6l2.3.9 2.3-.9"/></g></g>
+<g class="f4"><g transform="translate(1 -7)"><path d="M38.6 18.8v3.2a1.7 1.7 0 0 0 3.4 0v-3.2"/><path class="f" d="M35 19a5.3 4.8 0 0 1 10.6 0z"/></g></g>
+<g class="f5"><circle class="k" cx="28" cy="9" r="1.3"/><circle class="k" cx="45" cy="29" r="1.3"/></g>`
 	},
 	chips: {
 		label: 'Snacks',
@@ -410,7 +406,7 @@ ${wheel(17, 42, 2.4)}${wheel(31, 42, 2.4)}`
 	},
 	refund: {
 		label: 'Refunds',
-		svg: `<g class="spin"><path d="M10 22a14 14 0 1 1 4 12"/><path d="M4 16l6 6 6-6"/></g><circle class="f" cx="24" cy="24" r="5"/>`
+		svg: `<g class="spin"><path d="M9 25a15 15 0 1 0 15-15A15 15 0 0 0 13.4 14.4L9 18.8"/><path d="M9 10.3v8.5h8.5"/></g><circle class="f" cx="24" cy="25" r="5.5"/>`
 	},
 	bank: {
 		label: 'Bank & fees',
