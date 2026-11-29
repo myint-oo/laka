@@ -14,5 +14,6 @@ export const CATEGORIES: Category[] = [
 	{ name: 'Office & files', drawings: ['document', 'folder', 'clipboard', 'sign', 'paperclip', 'printer', 'mail', 'upload', 'search', 'gear', 'lock', 'key', 'shield'] },
 	{ name: 'Clients & time', drawings: ['person', 'badge', 'appointment', 'clock', 'stopwatch', 'bell', 'checklist', 'kanban', 'chat', 'call', 'video'] },
 	{ name: 'Charts & time', drawings: ['pie', 'bars', 'flow', 'scale', 'target', 'calendar', 'repeat', 'receipt'] },
-	{ name: 'Shapes & actions', drawings: ['box', 'stack', 'bucket', 'tray', 'plus', 'dots'] }
+	{ name: 'Shapes & actions', drawings: ['box', 'stack', 'bucket', 'tray', 'plus', 'dots'] },
+	{ name: 'Interface', drawings: ['apps', 'chevron-right', 'chevron-left', 'chevron-down', 'arrow-up', 'arrow-down', 'arrow-out', 'arrow-in', 'close', 'check', 'refresh', 'pencil', 'trash', 'swap', 'star', 'face-id', 'download', 'offline', 'copy', 'camera', 'filter', 'sign-out'] }
 ];

@@ -35,6 +35,8 @@ el.innerHTML = `<span class="laka" style="width:32px;height:32px">${svg('coffee'
 
 A drawing plays while you point at it, or at the link, button or list row it sits in
 (or anything with the class `play`). Add the class `go` (or `go` on the component) to play it now.
+
+For interface icons (a chevron, a tab, a button's icon) add `ui` (`<Laka name="chevron-right" size={16} ui />`). Its line is a little bolder at small sizes, so it reads beside text, and it stays still on touch screens. Without the component: add the class `ui` and set `--laka-n` to its size in pixels.
 People who ask for less motion get still drawings.
 
 ### Restyle it

@@ -641,5 +641,94 @@ ${wheel(17, 42, 2.4)}${wheel(31, 42, 2.4)}`
 	truck: {
 		label: 'Delivery van',
 		svg: `<g class="van"><rect class="f" x="4" y="12" width="23" height="21" rx="2.5"/><path class="f" d="M27 18h8l7 8v7H27z"/></g>${wheel(13, 35)}${wheel(34, 35)}<path class="road" d="M3 43h42"/>`
+	},
+	/* ---- interface: the small icons an app needs around its content ---- */
+	apps: {
+		label: 'Apps',
+		svg: `<rect class="f a1" x="7" y="7" width="14" height="14" rx="3.5"/><rect class="f a2" x="27" y="7" width="14" height="14" rx="3.5"/><rect class="f a3" x="7" y="27" width="14" height="14" rx="3.5"/><rect class="f a4" x="27" y="27" width="14" height="14" rx="3.5"/>`
+	},
+	'chevron-right': {
+		label: 'Chevron right',
+		svg: `<g class="ch"><path d="M18 9l15 15-15 15"/></g>`
+	},
+	'chevron-left': {
+		label: 'Back',
+		svg: `<g class="ch"><path d="M30 9L15 24l15 15"/></g>`
+	},
+	'chevron-down': {
+		label: 'Chevron down',
+		svg: `<g class="ch"><path d="M9 17l15 15 15-15"/></g>`
+	},
+	'arrow-up': {
+		label: 'Arrow up',
+		svg: `<g class="ar"><path d="M24 40V9M12 21L24 9l12 12"/></g>`
+	},
+	'arrow-down': {
+		label: 'Arrow down',
+		svg: `<g class="ar"><path d="M24 8v31M12 27l12 12 12-12"/></g>`
+	},
+	'arrow-out': {
+		label: 'Money out',
+		svg: `<g class="ar"><path d="M13 35L35 13M17 13h18v18"/></g>`
+	},
+	'arrow-in': {
+		label: 'Money in',
+		svg: `<g class="ar"><path d="M35 13L13 35M31 35H13V17"/></g>`
+	},
+	close: {
+		label: 'Close',
+		svg: `<g class="x"><path d="M12 12l24 24M36 12L12 36"/></g>`
+	},
+	check: {
+		label: 'Done',
+		svg: `<path class="tick" pathLength="1" d="M9 25l10 10 20-21"/>`
+	},
+	refresh: {
+		label: 'Refresh',
+		svg: `<g class="spin"><path d="M39 24a15 15 0 1 1-4.4-10.6"/><path d="M35 5v8h-8"/></g>`
+	},
+	pencil: {
+		label: 'Edit',
+		svg: `<g class="pen"><path class="f" d="M30 9l9 9-20 20-11 2 2-11z"/><path d="M25.5 13.5l9 9"/></g>`
+	},
+	trash: {
+		label: 'Delete',
+		svg: `<g class="lid"><path d="M8 13h32M19 13V9.5a2.5 2.5 0 0 1 2.5-2.5h5a2.5 2.5 0 0 1 2.5 2.5V13"/></g><path class="f" d="M11.5 17h25l-2 22a3 3 0 0 1-3 3h-15a3 3 0 0 1-3-3z"/><path d="M20 23.5v12M28 23.5v12"/>`
+	},
+	swap: {
+		label: 'Transfer',
+		svg: `<g class="r1"><path d="M9 16h27M30 10l6 6-6 6"/></g><g class="r2"><path d="M39 32H12M18 26l-6 6 6 6"/></g>`
+	},
+	star: {
+		label: 'Star',
+		svg: `<path class="f st" d="M24 6l5.3 11.2 12.2 1.5-9 8.4 2.3 12.1L24 33.3l-10.8 5.9 2.3-12.1-9-8.4 12.2-1.5z"/>`
+	},
+	'face-id': {
+		label: 'Face ID',
+		svg: `<g class="fr"><path d="M7 16v-4a5 5 0 0 1 5-5h4M32 7h4a5 5 0 0 1 5 5v4M41 32v4a5 5 0 0 1-5 5h-4M16 41h-4a5 5 0 0 1-5-5v-4"/></g><g class="face"><path d="M18 18.5v3M30 18.5v3M24.5 18.5v7.5h-2.5"/><path d="M18.5 31a8 8 0 0 0 11 0"/></g>`
+	},
+	download: {
+		label: 'Download',
+		svg: `<path d="M7 30v8a3 3 0 0 0 3 3h28a3 3 0 0 0 3-3v-8"/><g class="dn"><path d="M24 8v23M15 22l9 9 9-9"/></g>`
+	},
+	offline: {
+		label: 'Offline',
+		svg: `<path class="f" d="M14 37a8 8 0 1 1 1.6-15.8A10 10 0 0 1 34.6 20a8.5 8.5 0 1 1 .4 17z"/><path class="sl" d="M8 7l32 34"/>`
+	},
+	copy: {
+		label: 'Copy',
+		svg: `<path d="M13 33h-3a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v2"/><g class="top"><rect class="f" x="17" y="15" width="24" height="27" rx="3.5"/></g>`
+	},
+	camera: {
+		label: 'Camera',
+		svg: `<path class="f" d="M7 17.5a3.5 3.5 0 0 1 3.5-3.5h5.5l3-5h10l3 5h5.5a3.5 3.5 0 0 1 3.5 3.5V36a3.5 3.5 0 0 1-3.5 3.5h-27A3.5 3.5 0 0 1 7 36z"/><g class="lens"><circle cx="24" cy="26" r="7"/></g><circle class="k fl" cx="35" cy="20" r="1.6"/>`
+	},
+	filter: {
+		label: 'Filter',
+		svg: `<path class="l1" d="M8 14h32"/><path class="l2" d="M13 24h22"/><path class="l3" d="M19 34h10"/>`
+	},
+	'sign-out': {
+		label: 'Sign out',
+		svg: `<path d="M21 8H11a3 3 0 0 0-3 3v26a3 3 0 0 0 3 3h10"/><g class="ar"><path d="M18 24h22M32 16l8 8-8 8"/></g>`
 	}
 };
