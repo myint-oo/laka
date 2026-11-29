@@ -1,0 +1,490 @@
+/* Generated from laka.src.css by scripts/build-css.mjs. Edit the source. */
+/* Source for laka.css. `@P` = "this drawing, or its own row, link or button, is pointed at" (expanded by scripts/build-css.mjs).
+   Every act loops while you point, and rests when you leave.
+   Restyle with three variables on any parent (or the page): --laka-color, --laka-stroke, --laka-fill. */
+.laka { display: inline-grid; place-items: center; line-height: 0; flex: none; }
+.laka svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--laka-color, currentColor); stroke-width: var(--laka-stroke, 2.6); stroke-linecap: round; stroke-linejoin: round; }
+.laka svg * { transform-box: fill-box; transform-origin: center; }
+.laka .f { fill: var(--laka-fill, color-mix(in srgb, var(--laka-color, currentColor) 22%, transparent)); }
+.laka .k { fill: var(--laka-color, currentColor); stroke: none; }
+.laka .w { transform-origin: center; }
+
+/* ---- shared acts ---- */
+@keyframes laka-rise { 0% { transform: translateY(3px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-7px); opacity: 0; } }
+@keyframes laka-spin { to { transform: rotate(360deg); } }
+@keyframes laka-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes laka-road { to { stroke-dashoffset: 14; } }
+@keyframes laka-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes laka-streak { 0% { transform: translateX(6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(-8px); opacity: 0; } }
+@keyframes laka-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+/* drumstick: lifted for a bite, tilting */
+@keyframes laka-bite { 0%, 100% { transform: rotate(0) translateY(0); } 40% { transform: rotate(-10deg) translateY(-2px); } 60% { transform: rotate(-6deg) translateY(-1px); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='drumstick'] .leg { transform-origin: 70% 70%; animation: laka-bite 1.1s ease-in-out infinite; }
+
+/* chips: the packet shakes and a crisp hops above it */
+@keyframes laka-shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+@keyframes laka-jump { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(-1px, -3px) rotate(40deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='chips'] .pack { animation: laka-shake 0.5s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='chips'] .crisp { animation: laka-jump 1s ease-in-out infinite; }
+
+/* cloche: the dome lifts to reveal dinner, a sparkle twinkles */
+@keyframes laka-reveal { 0%, 100% { transform: translate(0, 0) rotate(0); } 40%, 65% { transform: translate(3px, -6px) rotate(14deg); } }
+@keyframes laka-dome-glint { 0%, 100% { transform: scale(0.6); opacity: 0.4; } 50% { transform: scale(1.1); opacity: 1; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='cloche'] .lid { transform-origin: 100% 100%; animation: laka-reveal 1.6s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='cloche'] .tw { animation: laka-dome-glint 1.6s ease-in-out infinite; }
+
+/* Fruit, Vegetables, Cooking ingredients: every piece floats gently on its own loop, inside the tile. */
+@keyframes laka-drift { 0%, 100% { transform: translateY(1px) rotate(-4deg); } 50% { transform: translateY(-4px) rotate(6deg); } }
+@keyframes laka-drift2 { 0%, 100% { transform: translateY(1px) rotate(4deg); } 50% { transform: translateY(-4px) rotate(-6deg); } }
+@keyframes laka-pan-toss { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-7deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg:is([data-laka='apple'], [data-laka='carrot'], [data-laka='pantry']) .f1 { animation: laka-drift 1.8s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg:is([data-laka='apple'], [data-laka='carrot'], [data-laka='pantry']) .f2 { animation: laka-drift2 1.6s ease-in-out 0.3s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg:is([data-laka='apple'], [data-laka='carrot'], [data-laka='pantry']) .f3 { animation: laka-drift 2s ease-in-out 0.6s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg:is([data-laka='apple'], [data-laka='carrot'], [data-laka='pantry']) .f4 { animation: laka-drift2 1.4s ease-in-out 0.15s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg:is([data-laka='apple'], [data-laka='carrot'], [data-laka='pantry']) .f5 { animation: laka-drift 1.7s ease-in-out 0.45s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='pantry'] .pan { transform-origin: 0% 60%; animation: laka-pan-toss 1.8s ease-in-out infinite; }
+
+/* teacup: the tea bag's tag swings from its string, steam rises */
+@keyframes laka-tag-swing { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='teacup'] .bag { transform-origin: 70% 0%; animation: laka-tag-swing 1.2s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='teacup'] .s1 { animation: laka-rise 1.6s ease-out infinite; }
+
+/* bottle: the water sloshes inside, a drop falls beside it */
+@keyframes laka-slosh { 0%, 100% { transform: translateY(0) skewY(0); } 25% { transform: translateY(-1px) skewY(-6deg); } 75% { transform: translateY(-1px) skewY(6deg); } }
+@keyframes laka-drip { 0% { transform: translateY(-4px); opacity: 0.3; } 60% { opacity: 1; } 100% { transform: translateY(3px); opacity: 1; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bottle'] .body { transform-origin: 50% 100%; animation: laka-shake 1.2s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bottle'] .wave { animation: laka-slosh 1.2s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bottle'] .d1 { animation: laka-drip 1.2s ease-in infinite; }
+
+/* can: the can hops, fizz bubbles rise around it */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='can'] .tin { animation: laka-hop 0.8s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='can'] .b1 { animation: laka-rise 1.2s ease-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='can'] .b2 { animation: laka-rise 1.2s ease-out 0.4s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='can'] .b3 { animation: laka-rise 1.2s ease-out 0.8s infinite; }
+
+/* condo: the tower and the building beside it hop in turn while their lights switch on window by window */
+@keyframes laka-condo-hop { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-4px); } 55% { transform: translateY(0); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='condo'] .tower { animation: laka-condo-hop 1s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='condo'] .annex { animation: laka-condo-hop 1s ease-in-out 0.25s infinite; }
+@keyframes laka-lights { 0%, 15% { opacity: 0; } 30%, 70% { opacity: 1; } 85%, 100% { opacity: 0; } }
+svg[data-laka='condo'] :is(.la, .lb, .lc, .ld, .le, .lf, .lg, .lh) { opacity: 0; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='condo'] .la { animation: laka-lights 2s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='condo'] .ld { animation: laka-lights 2s ease-in-out 0.25s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='condo'] .le { animation: laka-lights 2s ease-in-out 0.5s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='condo'] .lh { animation: laka-lights 2s ease-in-out 0.75s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='condo'] .lb { animation: laka-lights 2s ease-in-out 1s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='condo'] .lg { animation: laka-lights 2s ease-in-out 1.25s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='condo'] .lc { animation: laka-lights 2s ease-in-out 1.5s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='condo'] .lf { animation: laka-lights 2s ease-in-out 1.75s infinite; }
+
+/* sim: the signal bars fill up one by one, as the top-up lands */
+@keyframes laka-bars { 0%, 10% { opacity: 0.2; } 35%, 80% { opacity: 1; } 100% { opacity: 0.2; } }
+svg[data-laka='sim'] :is(.s1, .s2, .s3) { opacity: 0.2; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='sim'] .s1 { opacity: 1; animation: laka-bars 1.6s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='sim'] .s2 { opacity: 1; animation: laka-bars 1.6s ease-in-out 0.25s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='sim'] .s3 { opacity: 1; animation: laka-bars 1.6s ease-in-out 0.5s infinite; }
+
+/* sofa: the seat cushions sink as if sat on, then spring back */
+@keyframes laka-sink { 0%, 100% { transform: translateY(0) scaleY(1); } 35% { transform: translateY(2px) scaleY(0.8); } 60% { transform: translateY(-1px) scaleY(1.05); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='sofa'] .seat { transform-origin: 50% 100%; animation: laka-sink 1.1s ease-in-out infinite; }
+
+/* utensils: the spatula and ladle jiggle in their holder */
+@keyframes laka-jiggle { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-9deg); } 70% { transform: rotate(7deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='utensils'] .ladle { transform-origin: 50% 100%; animation: laka-jiggle 0.8s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='utensils'] .spatula { transform-origin: 50% 100%; animation: laka-jiggle 0.8s ease-in-out 0.2s infinite; }
+
+/* bus: drives along, bobbing, wheels turning */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bus'] .body { animation: laka-bob 0.4s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bus'] .w { animation: laka-spin 0.6s linear infinite; }
+
+/* mop: the mop swishes in the bucket, soap bubbles float up and wobble */
+@keyframes laka-swish { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-10deg); } 70% { transform: rotate(8deg); } }
+@keyframes laka-suds { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.12); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='mop'] .mopstick { transform-origin: 0% 100%; animation: laka-swish 1s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='mop'] .s1 { animation: laka-suds 1.1s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='mop'] .s2 { animation: laka-suds 1.1s ease-in-out 0.25s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='mop'] .s3 { animation: laka-suds 1.1s ease-in-out 0.5s infinite; }
+
+/* shoe: the sneaker lifts its heel and taps its toe */
+@keyframes laka-toe-tap { 0%, 100% { transform: rotate(0); } 40% { transform: rotate(-9deg) translateY(-1px); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='shoe'] .sneaker { transform-origin: 85% 100%; animation: laka-toe-tap 0.8s ease-in-out infinite; }
+
+/* specs: the glasses tilt and a glint slides across both lenses */
+@keyframes laka-specs-tilt { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg) translateY(-1px); } }
+@keyframes laka-lens-glint { 0%, 100% { transform: translate(-2px, 2px); opacity: 0.3; } 50% { transform: translate(2px, -2px); opacity: 1; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='specs'] .frame { animation: laka-specs-tilt 1.2s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='specs'] .shine { animation: laka-lens-glint 1.2s ease-in-out infinite; }
+
+/* watch: the hands sweep round the face */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='watch'] .hand { animation: laka-spin 1.6s linear infinite; }
+
+/* friends: the two friends bob in turn, like chatting */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='friends'] .p1 { animation: laka-bob 0.7s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='friends'] .p2 { animation: laka-bob 0.7s ease-in-out 0.35s infinite; }
+
+/* lotion: the pump presses down and a drop comes out */
+@keyframes laka-pump { 0%, 100% { transform: translateY(0); } 30%, 45% { transform: translateY(2.5px); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='lotion'] .pump { animation: laka-pump 1s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='lotion'] .d1 { animation: laka-tap-drip 1s ease-in 0.3s infinite; }
+
+/* toothbrush (toiletries): the soap wiggles and its bubbles float up and wobble */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='toothbrush'] .bar { transform-origin: 50% 100%; animation: laka-shake 0.9s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='toothbrush'] .s1 { animation: laka-suds 1.1s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='toothbrush'] .s2 { animation: laka-suds 1.1s ease-in-out 0.3s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='toothbrush'] .s3 { animation: laka-suds 1.1s ease-in-out 0.6s infinite; }
+
+/* famgift, friendgift: the people bob in turn and the gift hops */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg:is([data-laka='famgift'], [data-laka='friendgift']) .p1 { animation: laka-bob 0.8s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg:is([data-laka='famgift'], [data-laka='friendgift']) .p2 { animation: laka-bob 0.8s ease-in-out 0.4s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg:is([data-laka='famgift'], [data-laka='friendgift']) .gift { animation: laka-hop 0.8s ease-in-out 0.2s infinite; }
+
+/* iphone: it buzzes and the screen lights up */
+@keyframes laka-buzz { 0%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-6deg); } 20%, 40% { transform: rotate(6deg); } 50% { transform: rotate(0); } }
+@keyframes laka-screen { 0%, 100% { opacity: 0; } 20%, 60% { opacity: 0.35; } }
+svg[data-laka='iphone'] .glow { opacity: 0; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='iphone'] .handset { animation: laka-buzz 1.2s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='iphone'] .glow { animation: laka-screen 1.2s ease-in-out infinite; }
+
+/* headphones: they bop to the beat and the music note bounces */
+@keyframes laka-cans-bop { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-1.5px) rotate(-4deg); } 75% { transform: translateY(-1.5px) rotate(4deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='headphones'] .cans { animation: laka-cans-bop 0.8s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='headphones'] .note { animation: laka-hop 0.4s ease-in-out infinite; }
+
+/* payday: the banknote slides up out of the pay envelope */
+@keyframes laka-payout { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-3px); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='payday'] .bill { animation: laka-payout 1.1s ease-in-out infinite; }
+
+/* notebook: the pencil writes, wiggling back and forth */
+@keyframes laka-write { 0%, 100% { transform: rotate(0) translate(0, 0); } 25% { transform: rotate(-10deg) translate(-1px, 1px); } 50% { transform: rotate(4deg) translate(1px, 0); } 75% { transform: rotate(-8deg) translate(-1px, 1px); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='notebook'] .pen { transform-origin: 50% 100%; animation: laka-write 0.9s ease-in-out infinite; }
+
+/* tap: the handle turns, water drips from the spout */
+@keyframes laka-turn { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-25deg); } }
+@keyframes laka-tap-drip { 0% { transform: translateY(-3px) scale(0.6); opacity: 0.4; } 50% { opacity: 1; } 100% { transform: translateY(3px) scale(1); opacity: 1; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='tap'] .handle { transform-origin: 50% 100%; animation: laka-turn 1.4s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='tap'] .d1 { animation: laka-tap-drip 0.9s ease-in infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='tap'] .d2 { animation: laka-tap-drip 0.9s ease-in 0.45s infinite; }
+
+/* router: signal waves pulse out one after another, lights blink */
+@keyframes laka-signal { 0%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='router'] .wv1 { animation: laka-signal 1.2s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='router'] .wv2 { animation: laka-signal 1.2s ease-in-out 0.2s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='router'] .wv3 { animation: laka-signal 1.2s ease-in-out 0.4s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='router'] .lb { animation: laka-blink 0.6s steps(1) infinite; }
+
+/* coffee: steam curls up off the cup */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='coffee'] .s1 { animation: laka-rise 1.6s ease-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='coffee'] .s2 { animation: laka-rise 1.6s ease-out 0.45s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='coffee'] .s3 { animation: laka-rise 1.6s ease-out 0.9s infinite; }
+
+/* pot: the lid rattles on the boil, bubbles pop off the top */
+@keyframes laka-rattle { 0%, 100% { transform: translateY(0) rotate(0); } 20% { transform: translateY(-3px) rotate(-5deg); } 40% { transform: translateY(0) rotate(3deg); } 60% { transform: translateY(-2px) rotate(4deg); } 80% { transform: translateY(0) rotate(-2deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='pot'] .lid { transform-origin: 50% 100%; animation: laka-rattle 0.7s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='pot'] .b1 { animation: laka-rise 1.2s ease-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='pot'] .b2 { animation: laka-rise 1.2s ease-out 0.4s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='pot'] .b3 { animation: laka-rise 1.2s ease-out 0.8s infinite; }
+svg[data-laka='pot'] .b1, svg[data-laka='pot'] .b2, svg[data-laka='pot'] .b3 { opacity: 0; }
+
+/* noodles: chopsticks dip in and lift a bite, steam rises */
+@keyframes laka-dip { 0%, 100% { transform: translate(0, 0) rotate(0); } 45% { transform: translate(-2px, 5px) rotate(-6deg); } 70% { transform: translate(1px, -3px) rotate(3deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='noodles'] .sticks { transform-origin: 80% 0%; animation: laka-dip 1.3s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='noodles'] .s1 { animation: laka-rise 1.5s ease-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='noodles'] .s2 { animation: laka-rise 1.5s ease-out 0.6s infinite; }
+
+/* cart: rolls forward and back, wheels turning, the apple bouncing in the basket */
+@keyframes laka-roll { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(3px); } }
+@keyframes laka-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-4px); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='cart'] { animation: laka-roll 1.2s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='cart'] .w { animation: laka-spin 0.6s linear infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='cart'] .item { animation: laka-hop 0.6s ease-in-out infinite; }
+
+/* scooter: rides along, wheels spinning, speed lines streaking behind */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='scooter'] .body { animation: laka-bob 0.3s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='scooter'] .w { animation: laka-spin 0.35s linear infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='scooter'] .sp1 { animation: laka-streak 0.6s linear infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='scooter'] .sp2 { animation: laka-streak 0.6s linear 0.3s infinite; }
+
+/* house: smoke from the chimney, the door swings open */
+@keyframes laka-door { 0%, 100% { transform: perspective(40px) rotateY(0); } 40%, 70% { transform: perspective(40px) rotateY(-55deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='house'] .door { transform-origin: 0% 50%; animation: laka-door 1.8s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='house'] .b1 { animation: laka-rise 1.6s ease-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='house'] .b2 { animation: laka-rise 1.6s ease-out 0.6s infinite; }
+svg[data-laka='house'] .b1, svg[data-laka='house'] .b2 { opacity: 0; }
+
+/* bulb: flickers on and glows */
+@keyframes laka-flicker { 0% { opacity: 0.2; } 10% { opacity: 1; } 14% { opacity: 0.3; } 22%, 100% { opacity: 1; } }
+@keyframes laka-glow { 0% { fill: color-mix(in srgb, var(--laka-color, currentColor) 22%, transparent); } 22%, 80% { fill: color-mix(in srgb, var(--laka-color, currentColor) 55%, transparent); } 100% { fill: color-mix(in srgb, var(--laka-color, currentColor) 22%, transparent); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bulb'] .rays { animation: laka-flicker 1.4s linear infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bulb'] .glow { animation: laka-glow 1.4s linear infinite; }
+svg[data-laka='bulb'] .rays { opacity: 0.25; }
+
+/* wifi: the signal arcs light up one after another */
+@keyframes laka-wave { 0%, 100% { opacity: 0.2; } 30%, 60% { opacity: 1; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='wifi'] .a1 { animation: laka-wave 1.2s ease infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='wifi'] .a2 { animation: laka-wave 1.2s ease 0.2s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='wifi'] .a3 { animation: laka-wave 1.2s ease 0.4s infinite; }
+
+/* repeat, refund: the arrows go round */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='repeat'] .spin { animation: laka-spin 1.6s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
+@keyframes laka-back { to { transform: rotate(-360deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='refund'] .spin { animation: laka-back 1.6s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
+
+/* broom: sweeps, dust flies */
+@keyframes laka-sweep { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(14deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='broom'] .sweep { transform-origin: 70% 0%; animation: laka-sweep 0.8s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='broom'] .b1 { animation: laka-streak 0.8s ease-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='broom'] .b2 { animation: laka-streak 0.8s ease-out 0.4s infinite; }
+
+/* car: drives — body bounces on the suspension, wheels turn, the road rushes past */
+@keyframes laka-bounce { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(-1.2px) rotate(-0.6deg); } 75% { transform: translateY(0.6px) rotate(0.4deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='car'] .body { animation: laka-bounce 0.45s linear infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='car'] .w { animation: laka-spin 0.4s linear infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='car'] .road { animation: laka-road 0.4s linear infinite; }
+
+/* train: rocks on the rails while the sleepers stream underneath */
+@keyframes laka-rock { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg) translateY(-0.6px); } }
+@keyframes laka-sleepers { 0% { transform: translateY(-4px) scaleX(0.85); opacity: 0.3; } 100% { transform: translateY(0) scaleX(1); opacity: 1; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='train'] .body { transform-origin: 50% 100%; animation: laka-rock 0.5s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='train'] .sl { animation: laka-sleepers 0.35s linear infinite; }
+
+/* plane: cruises, clouds slide past */
+@keyframes laka-cruise { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(1px, -2px) rotate(-3deg); } }
+@keyframes laka-cloud { 0% { transform: translateX(10px); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateX(-14px); opacity: 0; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='plane'] .body { animation: laka-cruise 1.4s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='plane'] .cl1 { animation: laka-cloud 1.1s linear infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='plane'] .cl2 { animation: laka-cloud 1.1s linear 0.35s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='plane'] .cl3 { animation: laka-cloud 1.1s linear 0.7s infinite; }
+
+/* fuel: a drop falls from the nozzle */
+@keyframes laka-drop { 0% { transform: translateY(-6px) scale(0.4); opacity: 0; } 30% { opacity: 1; transform: translateY(-4px) scale(1); } 100% { transform: translateY(4px); opacity: 0; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='fuel'] .drop { animation: laka-drop 0.9s ease-in infinite; }
+
+/* bike: pedalling along */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bike'] .w { animation: laka-spin 0.5s linear infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bike'] .body { animation: laka-bob 0.25s ease-in-out infinite; }
+
+/* heart: beats while the pulse line draws */
+@keyframes laka-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.14); } 30% { transform: scale(1); } 45% { transform: scale(1.08); } }
+@keyframes laka-ecg { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='heart'] .beat { animation: laka-beat 1s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='heart'] .ecg { stroke-dasharray: 40; animation: laka-ecg 1s linear infinite; }
+
+/* dumbbell: a rep — up, hold, down */
+@keyframes laka-rep { 0%, 100% { transform: translateY(4px); } 40%, 60% { transform: translateY(-6px); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='dumbbell'] .lift { animation: laka-rep 1s ease-in-out infinite; }
+
+/* pill: the capsule twists open */
+@keyframes laka-open1 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-2px, 2px) rotate(-8deg); } }
+@keyframes laka-open2 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, -3px) rotate(10deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='pill'] .h1 { animation: laka-open1 1s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='pill'] .h2 { animation: laka-open2 1s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='pill'] .b1 { animation: laka-rise 1s ease-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='pill'] .b2 { animation: laka-rise 1s ease-out 0.5s infinite; }
+
+/* scissors: snip snip */
+@keyframes laka-snip1 { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(14deg); } }
+@keyframes laka-snip2 { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='scissors'] .bl1 { transform-origin: 40% 70%; animation: laka-snip1 0.45s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='scissors'] .bl2 { transform-origin: 40% 30%; animation: laka-snip2 0.45s ease-in-out infinite; }
+
+/* sparkle: stars twinkle in turn */
+@keyframes laka-twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(0.6) rotate(45deg); opacity: 0.5; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='sparkle'] .st1 { animation: laka-twinkle 1.2s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='sparkle'] .st2 { animation: laka-twinkle 1.2s ease-in-out 0.4s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='sparkle'] .st3 { animation: laka-twinkle 1.2s ease-in-out 0.8s infinite; }
+
+/* shirt: sways on the hanger */
+@keyframes laka-hang { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='shirt'] .sway { transform-origin: 50% 0%; animation: laka-hang 1.2s ease-in-out infinite; }
+
+/* laptop: typing — lines write out, cursor blinks */
+@keyframes laka-type { 0% { transform: scaleX(0); } 60%, 100% { transform: scaleX(1); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='laptop'] .ln1 { transform-origin: 0% 50%; animation: laka-type 1.4s steps(5) infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='laptop'] .ln2 { transform-origin: 0% 50%; animation: laka-type 1.4s steps(8) 0.3s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='laptop'] .cur { animation: laka-blink 0.7s steps(1) infinite; }
+
+/* book: a page turns */
+@keyframes laka-page { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(-1); opacity: 0; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='book'] .pg { transform-origin: 0% 50%; animation: laka-page 1.3s ease-in-out infinite; }
+
+/* cap: tossed in the air and caught */
+@keyframes laka-toss { 0%, 100% { transform: translateY(0) rotate(0); } 45% { transform: translateY(-10px) rotate(-200deg); } 70% { transform: translateY(-2px) rotate(-360deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='cap'] .toss { animation: laka-toss 1.4s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+
+/* briefcase: picked up, off to work */
+@keyframes laka-carry { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-5px) rotate(-5deg); } 60% { transform: translateY(-3px) rotate(4deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='briefcase'] .lift { transform-origin: 50% 0%; animation: laka-carry 1s ease-in-out infinite; }
+
+/* wrench: tightens a bolt */
+@keyframes laka-tighten { 0%, 100% { transform: rotate(0); } 40% { transform: rotate(-30deg); } 60% { transform: rotate(-24deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='wrench'] .turn { transform-origin: 80% 20%; animation: laka-tighten 0.9s ease-in-out infinite; }
+
+/* party: confetti bursts out of the popper */
+@keyframes laka-burst { 0% { transform: translate(-6px, 6px) scale(0.3); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(2px, -3px) scale(1) rotate(90deg); opacity: 0; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='party'] .c1 { animation: laka-burst 1s ease-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='party'] .c2 { animation: laka-burst 1s ease-out 0.15s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='party'] .c3 { animation: laka-burst 1s ease-out 0.3s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='party'] .c4 { animation: laka-burst 1s ease-out 0.1s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='party'] .c5 { animation: laka-burst 1s ease-out 0.25s infinite; }
+
+/* gamepad: buttons mashed */
+@keyframes laka-press { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.5); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='gamepad'] .bt1 { animation: laka-press 0.4s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='gamepad'] .bt2 { animation: laka-press 0.4s ease-in-out 0.2s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='gamepad'] .body { animation: laka-rattle 0.8s ease-in-out infinite; }
+
+/* clapper: snaps shut — action! */
+@keyframes laka-clap { 0%, 100% { transform: rotate(0); } 35% { transform: rotate(-22deg); } 50% { transform: rotate(0); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='clapper'] .arm { transform-origin: 0% 100%; animation: laka-clap 0.9s ease-in infinite; }
+
+/* cheers: two glasses meet, bubbles fly */
+@keyframes laka-clink1 { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: translateX(3px) rotate(14deg); } }
+@keyframes laka-clink2 { 0%, 100% { transform: rotate(0); } 45%, 55% { transform: translateX(-3px) rotate(-14deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='cheers'] .g1 { transform-origin: 50% 100%; animation: laka-clink1 1s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='cheers'] .g2 { transform-origin: 50% 100%; animation: laka-clink2 1s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='cheers'] .b1 { animation: laka-rise 1s ease-out 0.45s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='cheers'] .b2 { animation: laka-rise 1s ease-out 0.6s infinite; }
+svg[data-laka='cheers'] .b1, svg[data-laka='cheers'] .b2 { opacity: 0; }
+
+/* music: the notes bop */
+@keyframes laka-bop { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-3px); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='music'] .n1 { animation: laka-bop 0.6s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='music'] .n2 { animation: laka-rise 1s ease-out infinite; }
+
+/* hearts: both hearts beat, one just after the other */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='hearts'] .h1 { animation: laka-beat 1.1s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='hearts'] .h2 { animation: laka-beat 1.1s ease-in-out 0.3s infinite; }
+
+/* gift: the lid pops */
+@keyframes laka-pop { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-8px) rotate(-8deg); } 50% { transform: translateY(-6px) rotate(6deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='gift'] .lid { animation: laka-pop 1s cubic-bezier(0.3, 1.5, 0.6, 1) infinite; }
+
+/* family: grown-up and little one take turns hopping */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='family'] .p1 { animation: laka-hop 0.9s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='family'] .p2 { animation: laka-hop 0.9s ease-in-out 0.45s infinite; }
+
+/* paw: footsteps appear one after another */
+@keyframes laka-step { 0%, 100% { opacity: 0.15; transform: scale(0.9); } 25%, 60% { opacity: 1; transform: scale(1); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='paw'] .pw1 { animation: laka-step 1.2s ease infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='paw'] .pw2 { animation: laka-step 1.2s ease 0.4s infinite; }
+
+/* suitcase: rolled along */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='suitcase'] .body { animation: laka-bob 0.35s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='suitcase'] .w { animation: laka-spin 0.5s linear infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='suitcase'] { animation: laka-roll 1.4s ease-in-out infinite; }
+
+/* bed: Zzz drift up */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bed'] .z1 { animation: laka-rise 1.6s ease-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bed'] .z2 { animation: laka-rise 1.6s ease-out 0.8s infinite; }
+
+/* piggy: a coin drops into the slot, the pig wiggles */
+@keyframes laka-coin-in { 0% { transform: translateY(-6px); opacity: 0; } 20% { opacity: 1; } 60% { transform: translateY(9px); opacity: 1; } 61%, 100% { transform: translateY(9px); opacity: 0; } }
+@keyframes laka-wiggle { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-4deg); } 85% { transform: rotate(3deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='piggy'] .coin { animation: laka-coin-in 1.2s ease-in infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='piggy'] .body { transform-origin: 50% 100%; animation: laka-wiggle 1.2s ease infinite; }
+
+/* growth: bars climb and the trend line draws */
+@keyframes laka-grow { 0% { transform: scaleY(0.3); } 60%, 100% { transform: scaleY(1); } }
+@keyframes laka-draw { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='growth'] .b1 { transform-origin: 50% 100%; animation: laka-grow 1.2s ease-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='growth'] .b2 { transform-origin: 50% 100%; animation: laka-grow 1.2s ease-out 0.1s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='growth'] .b3 { transform-origin: 50% 100%; animation: laka-grow 1.2s ease-out 0.2s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='growth'] .line { stroke-dasharray: 60; animation: laka-draw 1.2s ease-out infinite; }
+
+/* coins: one drops onto the stack */
+@keyframes laka-land { 0% { transform: translateY(-10px); opacity: 0; } 25% { opacity: 1; } 60% { transform: translateY(12px); } 70% { transform: translateY(10px); } 100% { transform: translateY(12px); opacity: 0; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='coins'] .coin { animation: laka-land 1.1s ease-in infinite; }
+/* ingot: the top bar drops onto the two below */
+@keyframes laka-ingot { 0% { transform: translateY(-9px); opacity: 0; } 30% { opacity: 1; } 55% { transform: translateY(0); } 65% { transform: translateY(-1.5px); } 75%, 100% { transform: translateY(0); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='ingot'] .top { animation: laka-ingot 1.3s ease-in infinite; }
+
+/* cash: notes fan out */
+@keyframes laka-fan1 { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-9deg) translateX(-2px); } }
+@keyframes laka-fan2 { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(8deg) translateX(2px); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='cash'] .n1 { transform-origin: 20% 100%; animation: laka-fan1 1s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='cash'] .n2 { transform-origin: 80% 100%; animation: laka-fan2 1s ease-in-out infinite; }
+
+/* sprout: grows, leaves unfurl */
+@keyframes laka-unfurl { 0% { transform: scale(0.2); } 60%, 100% { transform: scale(1); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='sprout'] .stem { transform-origin: 50% 100%; animation: laka-grow 1.6s ease-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='sprout'] .lf1 { transform-origin: 100% 100%; animation: laka-unfurl 1.6s ease-out 0.2s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='sprout'] .lf2 { transform-origin: 0% 100%; animation: laka-unfurl 1.6s ease-out 0.4s infinite; }
+
+/* bank: a coin flips at the door */
+@keyframes laka-flipcoin { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.1); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bank'] .coin { animation: laka-flipcoin 0.7s ease-in-out infinite; }
+
+/* bucket: a coin drops in, the bucket sways with the weight */
+@keyframes laka-plop { 0% { transform: translateY(-4px); opacity: 0; } 20% { opacity: 1; } 55% { transform: translateY(16px); opacity: 1; } 60%, 100% { transform: translateY(16px); opacity: 0; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bucket'] .coin { animation: laka-plop 1.2s ease-in infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bucket'] .body { transform-origin: 50% 0%; animation: laka-wiggle 1.2s ease infinite; }
+
+/* box: flaps open and shut */
+@keyframes laka-flap { 0%, 100% { transform: rotate(0) translateY(0); } 40% { transform: rotate(-16deg) translateY(-4px); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='box'] .lid { transform-origin: 0% 100%; animation: laka-flap 0.9s ease-in-out infinite; }
+
+/* ---- interface ---- */
+/* vault: the dial spins to the combination */
+@keyframes laka-dial { 0% { transform: rotate(0); } 35% { transform: rotate(-140deg); } 60% { transform: rotate(60deg); } 85%, 100% { transform: rotate(0); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='vault'] .dial { animation: laka-dial 1.6s ease-in-out infinite; }
+/* bag: swings from its handles, sparkles from the new thing inside */
+@keyframes laka-swing { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(10deg); } 50% { transform: rotate(-8deg); } 75% { transform: rotate(4deg); } }
+@keyframes laka-glint { 0%, 100% { transform: scale(0); } 40% { transform: scale(1.2); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bag'] .sw { transform-origin: 50% 0%; animation: laka-swing 1.2s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bag'] .b1 { animation: laka-glint 1.2s ease infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bag'] .b2 { animation: laka-glint 1.2s ease 0.3s infinite; }
+/* pie: one slice slides out of the pie */
+@keyframes laka-slice { 0%, 100% { transform: translate(0, 0); } 40%, 60% { transform: translate(3px, -3px); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='pie'] .slice { animation: laka-slice 1.2s ease-in-out infinite; }
+/* calendar: a page tears off */
+@keyframes laka-tear { 0% { transform: translateY(0) rotate(0); opacity: 1; } 60% { transform: translateY(-8px) rotate(-12deg); opacity: 0; } 61% { transform: translateY(4px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='calendar'] .page { transform-origin: 0% 0%; animation: laka-tear 1.4s ease-in-out infinite; }
+/* receipt: prints out of the slot */
+@keyframes laka-print { 0% { transform: translateY(-22px); } 70%, 100% { transform: translateY(0); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='receipt'] .paper { animation: laka-print 1.4s steps(10) infinite; }
+svg[data-laka='receipt'] .paper { clip-path: inset(0 0 0 0); }
+/* bars: rise one after another */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bars'] .b1 { transform-origin: 50% 100%; animation: laka-grow 1.1s ease-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bars'] .b2 { transform-origin: 50% 100%; animation: laka-grow 1.1s ease-out 0.12s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='bars'] .b3 { transform-origin: 50% 100%; animation: laka-grow 1.1s ease-out 0.24s infinite; }
+/* wallet: a card slides up out of it */
+@keyframes laka-card { 0%, 100% { transform: translateY(6px); } 45%, 65% { transform: translateY(-3px); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='wallet'] .card { animation: laka-card 1.3s ease-in-out infinite; }
+/* handshake: a coin passes from one hand to the other */
+@keyframes laka-pass { 0%, 100% { transform: translate(-8px, 4px); } 50% { transform: translate(4px, -4px); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='handshake'] .coin { animation: laka-pass 1.2s ease-in-out infinite; }
+/* target: the arrow flies in and quivers */
+@keyframes laka-shoot { 0% { transform: translate(10px, -10px); opacity: 0; } 30% { transform: translate(0, 0); opacity: 1; } 38% { transform: translate(-1px, 1px) rotate(-3deg); } 46% { transform: rotate(2deg); } 54%, 100% { transform: rotate(0); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='target'] .arrow { transform-origin: 0% 100%; animation: laka-shoot 1.4s ease-out infinite; }
+/* stack: the cards fan out */
+@keyframes laka-fanout1 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px) rotate(-5deg); } }
+@keyframes laka-fanout2 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px) rotate(3deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='stack'] .c3 { animation: laka-fanout1 1.2s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='stack'] .c2 { animation: laka-fanout2 1.2s ease-in-out infinite; }
+/* tag: swings on its hole */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='tag'] .sw { transform-origin: 75% 25%; animation: laka-swing 1.2s ease-in-out infinite; }
+/* globe: turns */
+@keyframes laka-turn-globe { 0% { transform: scaleX(1); } 50% { transform: scaleX(0.1); } 100% { transform: scaleX(1); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='globe'] .mer { animation: laka-turn-globe 1.6s linear infinite; }
+/* tray: an arrow drops in */
+@keyframes laka-dropin { 0% { transform: translateY(-8px); opacity: 0; } 30% { opacity: 1; } 70% { transform: translateY(4px); } 100% { transform: translateY(4px); opacity: 0; } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='tray'] .arr { animation: laka-dropin 1.1s ease-in infinite; }
+/* plus: turns */
+@keyframes laka-quarter { to { transform: rotate(180deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='plus'] .turn { animation: laka-quarter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+/* dots: bounce in a wave */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='dots'] .d1 { animation: laka-hop 0.9s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='dots'] .d2 { animation: laka-hop 0.9s ease-in-out 0.15s infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='dots'] .d3 { animation: laka-hop 0.9s ease-in-out 0.3s infinite; }
+/* scale: the beam tips back and forth */
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='scale'] .beam { animation: laka-sweep 1.4s ease-in-out infinite; }
+/* flow: money goes up and comes down */
+@keyframes laka-upk { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-3px); } }
+@keyframes laka-dnk { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='flow'] .up { animation: laka-upk 0.9s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='flow'] .dn { animation: laka-dnk 0.9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+	.laka svg, .laka svg * { animation: none !important; }
+}
