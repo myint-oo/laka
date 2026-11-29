@@ -45,11 +45,11 @@
 @keyframes laka-drift { 0%, 100% { transform: translateY(1px) rotate(-4deg); } 50% { transform: translateY(-4px) rotate(6deg); } }
 @keyframes laka-drift2 { 0%, 100% { transform: translateY(1px) rotate(4deg); } 50% { transform: translateY(-4px) rotate(-6deg); } }
 @keyframes laka-pan-toss { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-7deg); } }
-@P svg:is([data-laka='apple'], [data-laka='carrot'], [data-laka='pantry']) .f1 { animation: laka-drift 1.8s ease-in-out infinite; }
-@P svg:is([data-laka='apple'], [data-laka='carrot'], [data-laka='pantry']) .f2 { animation: laka-drift2 1.6s ease-in-out 0.3s infinite; }
-@P svg:is([data-laka='apple'], [data-laka='carrot'], [data-laka='pantry']) .f3 { animation: laka-drift 2s ease-in-out 0.6s infinite; }
-@P svg:is([data-laka='apple'], [data-laka='carrot'], [data-laka='pantry']) .f4 { animation: laka-drift2 1.4s ease-in-out 0.15s infinite; }
-@P svg:is([data-laka='apple'], [data-laka='carrot'], [data-laka='pantry']) .f5 { animation: laka-drift 1.7s ease-in-out 0.45s infinite; }
+@P svg:is([data-laka='fruit'], [data-laka='carrot'], [data-laka='pantry']) .f1 { animation: laka-drift 1.8s ease-in-out infinite; }
+@P svg:is([data-laka='fruit'], [data-laka='carrot'], [data-laka='pantry']) .f2 { animation: laka-drift2 1.6s ease-in-out 0.3s infinite; }
+@P svg:is([data-laka='fruit'], [data-laka='carrot'], [data-laka='pantry']) .f3 { animation: laka-drift 2s ease-in-out 0.6s infinite; }
+@P svg:is([data-laka='fruit'], [data-laka='carrot'], [data-laka='pantry']) .f4 { animation: laka-drift2 1.4s ease-in-out 0.15s infinite; }
+@P svg:is([data-laka='fruit'], [data-laka='carrot'], [data-laka='pantry']) .f5 { animation: laka-drift 1.7s ease-in-out 0.45s infinite; }
 @P svg[data-laka='pantry'] .pan { transform-origin: 0% 60%; animation: laka-pan-toss 1.8s ease-in-out infinite; }
 
 /* teacup: the tea bag's tag swings from its string, steam rises */
@@ -135,11 +135,11 @@ svg[data-laka='sim'] :is(.s1, .s2, .s3) { opacity: 0.2; }
 @P svg[data-laka='lotion'] .pump { animation: laka-pump 1s ease-in-out infinite; }
 @P svg[data-laka='lotion'] .d1 { animation: laka-tap-drip 1s ease-in 0.3s infinite; }
 
-/* toothbrush (toiletries): the soap wiggles and its bubbles float up and wobble */
-@P svg[data-laka='toothbrush'] .bar { transform-origin: 50% 100%; animation: laka-shake 0.9s ease-in-out infinite; }
-@P svg[data-laka='toothbrush'] .s1 { animation: laka-suds 1.1s ease-in-out infinite; }
-@P svg[data-laka='toothbrush'] .s2 { animation: laka-suds 1.1s ease-in-out 0.3s infinite; }
-@P svg[data-laka='toothbrush'] .s3 { animation: laka-suds 1.1s ease-in-out 0.6s infinite; }
+/* soap: the bar wiggles and its bubbles float up and wobble */
+@P svg[data-laka='soap'] .bar { transform-origin: 50% 100%; animation: laka-shake 0.9s ease-in-out infinite; }
+@P svg[data-laka='soap'] .s1 { animation: laka-suds 1.1s ease-in-out infinite; }
+@P svg[data-laka='soap'] .s2 { animation: laka-suds 1.1s ease-in-out 0.3s infinite; }
+@P svg[data-laka='soap'] .s3 { animation: laka-suds 1.1s ease-in-out 0.6s infinite; }
 
 /* famgift, friendgift: the people bob in turn and the gift hops */
 @P svg:is([data-laka='famgift'], [data-laka='friendgift']) .p1 { animation: laka-bob 0.8s ease-in-out infinite; }
@@ -458,9 +458,9 @@ svg[data-laka='receipt'] .paper { clip-path: inset(0 0 0 0); }
 /* wallet: a card slides up out of it */
 @keyframes laka-card { 0%, 100% { transform: translateY(6px); } 45%, 65% { transform: translateY(-3px); } }
 @P svg[data-laka='wallet'] .card { animation: laka-card 1.3s ease-in-out infinite; }
-/* handshake: a coin passes from one hand to the other */
+/* hand-coin: the coin lifts off the open hand */
 @keyframes laka-pass { 0%, 100% { transform: translate(-8px, 4px); } 50% { transform: translate(4px, -4px); } }
-@P svg[data-laka='handshake'] .coin { animation: laka-pass 1.2s ease-in-out infinite; }
+@P svg[data-laka='hand-coin'] .coin { animation: laka-pass 1.2s ease-in-out infinite; }
 /* target: the arrow flies in and quivers */
 @keyframes laka-shoot { 0% { transform: translate(10px, -10px); opacity: 0; } 30% { transform: translate(0, 0); opacity: 1; } 38% { transform: translate(-1px, 1px) rotate(-3deg); } 46% { transform: rotate(2deg); } 54%, 100% { transform: rotate(0); } }
 @P svg[data-laka='target'] .arrow { transform-origin: 0% 100%; animation: laka-shoot 1.4s ease-out infinite; }

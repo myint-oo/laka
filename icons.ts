@@ -23,7 +23,7 @@ export const ICONS: Record<string, Drawing> = {
 <g class="lid"><path d="M11 22a13 6 0 0 1 26 0z" class="f"/><path d="M11 22h26"/><circle cx="24" cy="14.5" r="2" class="k"/></g>
 <circle class="b1" cx="17" cy="9" r="1.6"/><circle class="b2" cx="31" cy="8" r="1.4"/><circle class="b3" cx="24" cy="6" r="1.2"/>`
 	},
-	apple: {
+	fruit: {
 		label: 'Fruit',
 		svg: `<g class="f1"><path d="M9.4 29.8c1-5.2 3.6-9.4 8.1-12.8M20 32.4c.4-5.4-.4-10.6-2.5-15.4"/><circle class="f" cx="8.6" cy="34" r="4.2"/><circle class="f" cx="20.2" cy="36.6" r="4.2"/><path class="f" d="M17.5 17c1.6-3.2 4.8-4.3 7.6-3.3-1.2 3.2-4.4 4.5-7.6 3.3z"/></g>
 <g class="f2"><g transform="translate(2.5 0)"><path d="M35 19.5c0-2.4.6-4 1.9-5.4"/><path class="f" d="M36.8 15.8c1.4-2.6 4.3-3.5 6.5-3-.8 2.5-3.4 3.9-6.5 3z"/>
@@ -189,8 +189,8 @@ ${wheel(13, 36, 4.2)}${wheel(33, 36, 4.2)}`
 <path class="d1 k" d="M10 15.5c1.3 1.6 2 2.6 2 3.5a2 2 0 0 1-4 0c0-.9.7-1.9 2-3.5z"/>
 <path class="f" d="M30.5 23h10l-1.4 17.6a1.5 1.5 0 0 1-1.5 1.4h-4.2a1.5 1.5 0 0 1-1.5-1.4z"/><path class="f" d="M32.8 18.5h5.4V23h-5.4z"/>`
 	},
-	toothbrush: {
-		label: 'Toiletries',
+	soap: {
+		label: 'Soap',
 		svg: `<g class="bar"><path class="f" d="M7 28a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5z"/><path d="M12 27.5h24M13 33h7"/></g>
 <g class="suds"><circle class="f s1" cx="14" cy="15.5" r="4.2"/><circle class="f s2" cx="24" cy="10.5" r="3.2"/><circle class="f s3" cx="32" cy="16" r="2.4"/><circle class="f s2" cx="38.5" cy="9" r="1.8"/>
 <path class="s1" d="M12.2 14a2 2 0 0 1 1.8-1"/></g>`
@@ -218,7 +218,7 @@ ${wheel(13, 36, 4.2)}${wheel(33, 36, 4.2)}`
 <g class="note"><circle class="k" cx="21.5" cy="34.5" r="2.4"/><path d="M23.9 34.5V24.5l4 1.2"/></g>`
 	},
 	payday: {
-		label: 'Salary',
+		label: 'Payday',
 		svg: `<g class="bill"><rect class="f" x="10" y="7" width="28" height="15" rx="1.5"/><circle cx="24" cy="14.5" r="3.2"/><path d="M14 11v.1M34 18v.1"/></g>
 <path class="f" d="M5 19h38v19a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 5 38z"/><path d="M5 19.5l19 12 19-12"/>`
 	},
@@ -390,12 +390,12 @@ ${wheel(17, 42, 2.4)}${wheel(31, 42, 2.4)}`
 <path class="line" d="M6 26L18 16l8 5L42 6"/><path class="line" d="M34 6h8v8"/>`
 	},
 	coins: {
-		label: 'Income',
+		label: 'Coins',
 		svg: `<ellipse class="f" cx="22" cy="38" rx="14" ry="5"/><path d="M8 32v6M36 32v6"/><ellipse class="f" cx="22" cy="32" rx="14" ry="5"/>
 <g class="coin"><ellipse class="f" cx="22" cy="14" rx="8" ry="3"/><path d="M14 14v3c0 1.7 3.6 3 8 3s8-1.3 8-3v-3"/></g>`
 	},
 	cash: {
-		label: 'Salary',
+		label: 'Cash',
 		svg: `<g class="n1"><rect class="f" x="4" y="16" width="34" height="20" rx="3"/><circle cx="21" cy="26" r="4"/></g>
 <g class="n2"><rect class="f" x="10" y="10" width="34" height="20" rx="3"/><circle cx="27" cy="20" r="4"/></g>`
 	},
@@ -421,7 +421,7 @@ ${wheel(17, 42, 2.4)}${wheel(31, 42, 2.4)}`
 
 	// ---------- interface (tiles and screens) ----------
 	vault: {
-		label: 'Net worth',
+		label: 'Safe',
 		svg: `<rect class="f" x="5" y="7" width="38" height="32" rx="4"/><path d="M11 39v4M37 39v4M38 17v4M38 26v4"/>
 <g class="dial"><circle cx="22" cy="23" r="8"/><path d="M22 15v4M22 27v4M14 23h4M26 23h4"/><circle class="k" cx="22" cy="23" r="2"/></g>`
 	},
@@ -431,38 +431,38 @@ ${wheel(17, 42, 2.4)}${wheel(31, 42, 2.4)}`
 <g class="top"><path class="f" d="M16 15h16l3.5 10h-23z"/><path d="M19.5 19.5h7"/></g>`
 	},
 	bag: {
-		label: 'Expense',
+		label: 'Shopping bag',
 		svg: `<g class="sw"><path class="f" d="M9 16h30l-2 26H11z"/><path d="M17 20v-6a7 7 0 0 1 14 0v6"/></g><circle class="b1 k" cx="38" cy="8" r="1.8"/><circle class="b2 k" cx="42" cy="13" r="1.3"/>`
 	},
 	pie: {
-		label: 'Budgets',
+		label: 'Pie chart',
 		svg: `<path class="f" d="M22 8a17 17 0 1 0 17 17H22z"/><g class="slice"><path class="f" d="M27 4v16h16A16 16 0 0 0 27 4z"/></g>`
 	},
 	calendar: {
-		label: 'Upcoming',
+		label: 'Calendar',
 		svg: `<rect class="f" x="6" y="9" width="36" height="33" rx="4"/><path d="M6 18h36M15 5v8M33 5v8"/>
 <g class="page"><rect class="f" x="10" y="22" width="28" height="16" rx="2"/><path d="M16 30h4M24 30h4M32 30h1"/></g>`
 	},
 	receipt: {
-		label: 'Transactions',
+		label: 'Receipt',
 		svg: `<path d="M6 10h36"/><g class="paper"><path class="f" d="M11 10v30l4-3 4 3 4-3 4 3 4-3 4 3 2-1.5V10"/><path d="M17 18h14M17 24h14M17 30h8"/></g>`
 	},
 	bars: {
-		label: 'Where it went',
+		label: 'Bar chart',
 		svg: `<path d="M5 42h38" opacity=".4"/><rect class="f b1" x="8" y="20" width="8" height="22" rx="2"/><rect class="f b2" x="20" y="10" width="8" height="32" rx="2"/><rect class="f b3" x="32" y="26" width="8" height="16" rx="2"/>`
 	},
 	wallet: {
-		label: 'Accounts',
+		label: 'Wallet',
 		svg: `<g class="card"><rect class="f" x="12" y="6" width="24" height="16" rx="2.5"/></g><rect class="f" x="5" y="14" width="38" height="28" rx="5"/>
 <path d="M43 24h-9a4 4 0 0 0 0 8h9"/><circle cx="35" cy="28" r="1.4" class="k"/>`
 	},
-	handshake: {
-		label: 'Loans',
+	'hand-coin': {
+		label: 'Hand with coin',
 		svg: `<path class="f" d="M4 34h8l8-5h9a3 3 0 0 1 0 6h-7"/><path d="M4 42h10l14-3 13-8a3 3 0 0 0-3-5l-10 5"/>
 <g class="coin"><circle class="f" cx="30" cy="12" r="6"/><path d="M30 9v6"/></g>`
 	},
 	target: {
-		label: 'Goals',
+		label: 'Target',
 		svg: `<g class="board"><circle class="f" cx="22" cy="26" r="17"/><circle cx="22" cy="26" r="10"/><circle cx="22" cy="26" r="3.5" class="k"/></g>
 <g class="arrow"><path d="M22 26L42 6M36 6h6v6"/></g>`
 	},
@@ -477,15 +477,15 @@ ${wheel(17, 42, 2.4)}${wheel(31, 42, 2.4)}`
 <g class="coin"><ellipse class="f" cx="24" cy="5" rx="5.5" ry="2.4"/><path d="M18.5 5v2.4c0 1.3 2.5 2.4 5.5 2.4s5.5-1.1 5.5-2.4V5"/></g>`
 	},
 	tag: {
-		label: 'Categories',
+		label: 'Tag',
 		svg: `<g class="sw"><path class="f" d="M24 5h15a4 4 0 0 1 4 4v15L24 43 5 24z"/><circle cx="34" cy="14" r="3"/></g>`
 	},
 	globe: {
-		label: 'Currencies',
+		label: 'Globe',
 		svg: `<circle class="f" cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-6 6-6 30 0 36"/><g class="mer"><ellipse cx="24" cy="24" rx="8" ry="18"/></g>`
 	},
 	tray: {
-		label: 'Import & export',
+		label: 'Tray',
 		svg: `<path class="f" d="M5 30h10l3 5h12l3-5h10v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><g class="arr"><path d="M24 4v20M17 17l7 7 7-7"/></g>`
 	},
 	plus: {
@@ -497,11 +497,11 @@ ${wheel(17, 42, 2.4)}${wheel(31, 42, 2.4)}`
 		svg: `<circle class="d1 k" cx="10" cy="24" r="4"/><circle class="d2 k" cx="24" cy="24" r="4"/><circle class="d3 k" cx="38" cy="24" r="4"/>`
 	},
 	scale: {
-		label: 'Per day',
+		label: 'Scales',
 		svg: `<path d="M24 6v34M12 42h24"/><g class="beam"><path d="M8 12h32"/><path class="f" d="M8 12l-5 12h10zM40 12l-5 12h10z"/></g>`
 	},
 	flow: {
-		label: 'In vs out',
+		label: 'Arrows',
 		svg: `<g class="up"><path d="M16 40V10M8 18l8-8 8 8"/></g><g class="dn"><path d="M32 8v30M24 30l8 8 8-8"/></g>`
 	},
 
