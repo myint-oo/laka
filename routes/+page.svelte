@@ -4,7 +4,7 @@
 	/** '' = the page's own ink, so it reads in light and dark. */
 	const SWATCHES = ['', '#ff8fb1', '#f4c95d', '#7bd389', '#ff9f6b', '#a98bff'];
 	let color = $state('');
-	let stroke = $state(2.6);
+	let stroke = $state(2);
 	let playAll = $state(false);
 	let q = $state('');
 	/** The group chip that's on; '' = all groups. */
@@ -99,6 +99,15 @@
 	{:else}
 		<p class="none">Nothing called “{q}”{group ? ` in ${group}` : ''} yet.</p>
 	{/each}
+
+	<footer class="more">
+		<h2>Need one that isn't here?</h2>
+		<p>
+			Laka can't draw everything, so it teaches. The <a href="https://github.com/myint-oo/laka/blob/main/GUIDE.md">drawing guide</a> is the whole
+			method: the grid, the line, the two fills, and how things should move. Follow it and your drawing sits beside these like it was always there.
+		</p>
+		<p>If an AI agent works on your project, run <code>npx laka teach</code> once. It tells the agent to read the guide before drawing an icon.</p>
+	</footer>
 </main>
 
 <style>
@@ -281,6 +290,31 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		max-width: 100%;
+	}
+	.more {
+		margin-top: 56px;
+		padding: 24px;
+		border-radius: 20px;
+		background: var(--card);
+		box-shadow: 0 0 0 1px var(--line);
+	}
+	.more p {
+		margin: 8px 0 0;
+		max-width: 62ch;
+		color: var(--muted);
+	}
+	.more a {
+		color: var(--ink);
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.more code {
+		padding: 2px 8px;
+		border-radius: 8px;
+		background: color-mix(in srgb, var(--ink) 10%, transparent);
+		color: var(--ink);
+		font-size: 0.92em;
 	}
 	.none {
 		margin-top: 40px;

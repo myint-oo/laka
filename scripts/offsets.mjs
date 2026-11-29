@@ -16,7 +16,7 @@ const out = await p.evaluate((set) => {
 	const res = {};
 	const r = document.getElementById('r');
 	for (const [k, v] of Object.entries(set)) {
-		r.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="480" height="480" fill="none" stroke="#000" stroke-width="2.6">${v.svg}</svg>`;
+		r.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="480" height="480" fill="none" stroke="#000" stroke-width="2">${v.svg}</svg>`;
 		// Ink box, stroke included (half the stroke width on each side). Moving bits (steam, road, coins) count too,
 		// so the resting drawing is what gets centred.
 		const g = r.firstChild.getBBox();

@@ -44,8 +44,24 @@ Set these on the drawing, any parent, or the whole page:
 | Variable | Default | What it changes |
 |---|---|---|
 | `--laka-color` | the text colour | lines and solid parts |
-| `--laka-stroke` | `2.6` | line thickness (on a 48 grid) |
+| `--laka-stroke` | `2` | line thickness (on a 48 grid) |
 | `--laka-fill` | the colour at 22% | the soft fill |
+
+## Need one that isn't here?
+
+Laka can't draw everything, so it teaches. [`GUIDE.md`](GUIDE.md) is the whole method: the grid, the
+line, the two fills, how parts are named, and how things should move. A drawing that follows it sits
+beside Laka's own and looks like it was always there.
+
+If an AI agent works on your project, run this once:
+
+```sh
+npx laka teach
+```
+
+It adds a short note to your agent instructions (`AGENTS.md`, `CLAUDE.md`, and others that exist),
+telling the agent to use an existing drawing first and to read the guide before drawing a new one.
+Nothing runs on install; your files change only when you run it. `npx laka forget` takes the note out.
 
 ## What's in it
 
@@ -55,6 +71,8 @@ Set these on the drawing, any parent, or the whole page:
 | `laka.src.css` → `laka.css` | the motion (edit the source, then build) |
 | `offsets.ts` | nudges that sit each drawing in the middle (generated) |
 | `svg.ts`, `Laka.svelte`, `index.ts` | ways to draw one |
+| `categories.ts` | the drawings, grouped |
+| `GUIDE.md`, `bin/laka.mjs` | the drawing guide, and `laka teach` |
 | `app.ts`, `routes/` | Laka's own page on madebymo (not part of the library) |
 
 ## Scripts

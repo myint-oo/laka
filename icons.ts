@@ -2,7 +2,7 @@
  * Laka's drawings: drawn by hand on a 48 grid, each built from parts that move the way the thing does.
  * Coffee steams, the pot's lid rattles, the car drives with its wheels turning and the road rushing past.
  * Motion lives in laka.css and plays while the drawing, or its row, link or button, is pointed at.
- * `f` = soft fill in the drawing's colour, `k` = solid fill. Everything else is a stroke (2.6 unless set).
+ * `f` = soft fill in the drawing's colour, `k` = solid fill. Everything else is a stroke (2 unless set).
  */
 export type Drawing = { label: string; svg: string };
 
