@@ -1,3 +1,5 @@
+<img src="mark.svg" width="96" alt="Laka">
+
 # Laka
 
 Hand-drawn icons that move the way the thing does. Coffee steams, the pot's lid rattles,

@@ -8,6 +8,14 @@
 .laka .k { fill: var(--laka-color, currentColor); stroke: none; }
 .laka .w { transform-origin: center; }
 
+/* laka, the mark: the moon dances on tiptoe, a star twinkles, a small one blinks */
+@keyframes laka-moon-tiptoe { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-3px) rotate(-14deg); } 60% { transform: translateY(-1px) rotate(10deg); } }
+@keyframes laka-moon-twinkle { 0%, 100% { transform: scale(0.55) rotate(0); opacity: 0.5; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+@keyframes laka-moon-blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@P svg[data-laka='laka'] .moon { transform-origin: 50% 100%; animation: laka-moon-tiptoe 1.6s ease-in-out infinite; }
+@P svg[data-laka='laka'] .st { animation: laka-moon-twinkle 1.6s ease-in-out infinite; }
+@P svg[data-laka='laka'] .dt { animation: laka-moon-blink 1.2s ease-in-out 0.3s infinite; }
+
 /* ---- shared acts ---- */
 @keyframes laka-rise { 0% { transform: translateY(3px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-7px); opacity: 0; } }
 @keyframes laka-spin { to { transform: rotate(360deg); } }

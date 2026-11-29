@@ -10,6 +10,12 @@ const wheel = (x: number, y: number, r = 4, c = 'w') =>
 	`<g class="${c}"><circle cx="${x}" cy="${y}" r="${r}" class="f"/><path d="M${x} ${y - r + 1}v${2 * r - 2}M${x - r + 1} ${y}h${2 * r - 2}"/></g>`;
 
 export const ICONS: Record<string, Drawing> = {
+	// ---------- Laka's own mark ----------
+	laka: {
+		label: 'Laka',
+		svg: `<g class="moon"><path class="f" d="M27.1 11.2A14 14 0 1 0 31.3 34.6A12 12 0 0 1 27.1 11.2z"/></g>
+<path d="M17 44h14"/><path class="st k" d="M39 5.5q.9 4.6 5.5 5.5q-4.6.9-5.5 5.5q-.9-4.6-5.5-5.5q4.6-.9 5.5-5.5z"/><circle class="dt k" cx="41.5" cy="23" r="1.3"/>`
+	},
 	// ---------- food ----------
 	pot: {
 		label: 'Cooking',
