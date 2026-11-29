@@ -2,7 +2,7 @@
 	"name": "laka",
 	"version": "0.0.0",
 	"private": true,
-	"description": "Hand-drawn icons that move the way the thing does. Named for Moon.",
+	"description": "Hand-drawn icons that move the way the thing does.",
 	"type": "module",
 	"license": "MIT",
 	"exports": {

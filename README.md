@@ -3,8 +3,6 @@
 Hand-drawn icons that move the way the thing does. Coffee steams, the pot's lid rattles,
 the car drives off with its wheels turning. Point at one and it plays.
 
-**Laka** is *la* (လ), moon, and *ka* (က), to dance. Named for Moon.
-
 > Not published yet. This repo is being prepared; the npm package and the website come later.
 
 ## Use it
