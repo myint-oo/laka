@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from './build-css.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
+/** @param {string} f */
 const read = (f) => readFileSync(dir + f, 'utf8');
 
 /** Drawing names, labels and drawings, read from icons.ts as text, so this runs in plain Node. */

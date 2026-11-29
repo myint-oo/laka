@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 export const P = ':is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go)';
+/** @param {string} src */
 export const build = (src) => `/* Generated from laka.src.css by scripts/build-css.mjs. Edit the source. */\n${src.replaceAll('@P ', P + ' ')}`;
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
