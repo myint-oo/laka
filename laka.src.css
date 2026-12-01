@@ -395,13 +395,12 @@ svg[data-laka='cheers'] .b1, svg[data-laka='cheers'] .b2 { opacity: 0; }
 @P svg[data-laka='piggy'] .coin { animation: laka-coin-in 1.2s ease-in infinite; }
 @P svg[data-laka='piggy'] .body { transform-origin: 50% 100%; animation: laka-wiggle 1.2s ease infinite; }
 
-/* growth: bars climb and the trend line draws */
+/* growth: the area fills up from its foot, the line writes itself in, the arrow lands at its end */
 @keyframes laka-grow { 0% { transform: scaleY(0.3); } 60%, 100% { transform: scaleY(1); } }
-@keyframes laka-draw { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
-@P svg[data-laka='growth'] .b1 { transform-origin: 50% 100%; animation: laka-grow 1.2s ease-out infinite; }
-@P svg[data-laka='growth'] .b2 { transform-origin: 50% 100%; animation: laka-grow 1.2s ease-out 0.1s infinite; }
-@P svg[data-laka='growth'] .b3 { transform-origin: 50% 100%; animation: laka-grow 1.2s ease-out 0.2s infinite; }
-@P svg[data-laka='growth'] .line { stroke-dasharray: 60; animation: laka-draw 1.2s ease-out infinite; }
+@keyframes laka-growth-tip { 0%, 45% { opacity: 0; transform: translate(-3px, 3px); } 70%, 100% { opacity: 1; transform: translate(0, 0); } }
+@P svg[data-laka='growth'] .area { transform-origin: 50% 100%; animation: laka-grow 1.6s ease-out infinite; }
+@P svg[data-laka='growth'] .line { stroke-dasharray: 1; animation: laka-ink 1.6s ease-in-out infinite; }
+@P svg[data-laka='growth'] .tip { animation: laka-growth-tip 1.6s ease-out infinite; }
 
 /* coins: one drops onto the stack */
 @keyframes laka-land { 0% { transform: translateY(-10px); opacity: 0; } 25% { opacity: 1; } 60% { transform: translateY(12px); } 70% { transform: translateY(10px); } 100% { transform: translateY(12px); opacity: 0; } }

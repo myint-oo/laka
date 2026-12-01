@@ -386,8 +386,7 @@ ${wheel(17, 42, 2.4)}${wheel(31, 42, 2.4)}`
 	},
 	growth: {
 		label: 'Investments',
-		svg: `<path d="M6 42h36" opacity=".4"/><rect class="f b1" x="9" y="30" width="6" height="12" rx="1.5"/><rect class="f b2" x="21" y="24" width="6" height="18" rx="1.5"/><rect class="f b3" x="33" y="16" width="6" height="26" rx="1.5"/>
-<path class="line" d="M6 26L18 16l8 5L42 6"/><path class="line" d="M34 6h8v8"/>`
+		svg: `<path class="f area" d="M7 40V33l10-8.5 7 5.5 10-10V40z"/><path class="line" d="M7 33l10-8.5 7 5.5L40 14" pathLength="1"/><path class="tip" d="M32.5 14H40v7.5"/>`
 	},
 	coins: {
 		label: 'Coins',
