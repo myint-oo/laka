@@ -5,7 +5,7 @@ import { problems } from './scripts/check.mjs';
 
 describe('laka', () => {
 	it('has every drawing, each with a label and a drawing', () => {
-		expect(names.length).toBe(150);
+		expect(names.length).toBe(151);
 		for (const n of names) {
 			expect(ICONS[n].label, n).toBeTruthy();
 			expect(ICONS[n].svg, n).toContain('<');
