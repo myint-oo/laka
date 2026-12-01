@@ -30,6 +30,12 @@
 @keyframes laka-streak { 0% { transform: translateX(6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(-8px); opacity: 0; } }
 @keyframes laka-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 
+/* egg: the standing egg wobbles on its round end; the one lying beside it rocks */
+@keyframes laka-egg-wobble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 55% { transform: rotate(6deg); } 80% { transform: rotate(-3deg); } }
+@keyframes laka-egg-rock { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-10deg); } }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='egg'] .e1 { transform-origin: 50% 100%; animation: laka-egg-wobble 1.4s ease-in-out infinite; }
+:is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='egg'] .e2 { transform-origin: 50% 100%; animation: laka-egg-rock 1.4s ease-in-out 0.25s infinite; }
+
 /* drumstick: lifted for a bite, tilting */
 @keyframes laka-bite { 0%, 100% { transform: rotate(0) translateY(0); } 40% { transform: rotate(-10deg) translateY(-2px); } 60% { transform: rotate(-6deg) translateY(-1px); } }
 :is(:is(.play, a, button, li):hover, :is(.play, a, button):focus-visible, .laka:hover, .laka.go) svg[data-laka='drumstick'] .leg { transform-origin: 70% 70%; animation: laka-bite 1.1s ease-in-out infinite; }

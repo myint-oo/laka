@@ -2,7 +2,7 @@
 export type Category = { name: string; drawings: string[] };
 
 export const CATEGORIES: Category[] = [
-	{ name: 'Food & drink', drawings: ['pot', 'fruit', 'carrot', 'drumstick', 'pantry', 'chips', 'cloche', 'noodles', 'utensils', 'coffee', 'teacup', 'bottle', 'can'] },
+	{ name: 'Food & drink', drawings: ['pot', 'fruit', 'carrot', 'drumstick', 'egg', 'pantry', 'chips', 'cloche', 'noodles', 'utensils', 'coffee', 'teacup', 'bottle', 'can'] },
 	{ name: 'Shopping', drawings: ['cart', 'bag', 'tag', 'shirt', 'shoe', 'specs', 'watch', 'lotion', 'soap'] },
 	{ name: 'Home', drawings: ['house', 'condo', 'sofa', 'bed', 'bulb', 'tap', 'mop', 'broom', 'router', 'wifi', 'sim'] },
 	{ name: 'Getting around', drawings: ['car', 'bus', 'train', 'plane', 'bike', 'scooter', 'truck', 'fuel', 'suitcase', 'globe'] },

@@ -37,6 +37,11 @@ export const ICONS: Record<string, Drawing> = {
 <path class="f" d="M36.5 22c-1.5-2.4-4.6-2.8-6.6-1L21 35.8c-.8 1.5.5 2.6 1.9 1.8L35.6 28.3c2-1.5 2.7-3.8.9-6.3z"/><path d="M27.5 28l2 1.6M24.4 32.6l1.8 1.4"/></g></g>
 <circle class="f4 k" cx="24" cy="10" r="1.3"/><circle class="f5 k" cx="42" cy="41" r="1.3"/>`
 	},
+	egg: {
+		label: 'Eggs',
+		svg: `<g class="e1"><path class="f" d="M16 9C21.9 9 26.5 16.9 26.5 27C26.5 33.7 21.9 39 16 39C10.1 39 5.5 33.7 5.5 27C5.5 16.9 10.1 9 16 9z"/><path d="M10.5 23.5c.5-3.4 2-5.9 4.4-7.3"/></g>
+<g class="e2"><path class="f" d="M27 35.5C27 31.6 31.6 28.5 37.5 28.5C41.4 28.5 44.5 31.6 44.5 35.5C44.5 39.4 41.4 42.5 37.5 42.5C31.6 42.5 27 39.4 27 35.5z"/></g>`
+	},
 	drumstick: {
 		label: 'Meat',
 		svg: `<g class="leg"><path d="M29.0 25.1L36.3 31.2M25.9 28.7L33.2 34.8"/><circle class="f" cx="38.4" cy="32.5" r="3.1"/><circle class="f" cx="34.8" cy="36.8" r="3.1"/>
